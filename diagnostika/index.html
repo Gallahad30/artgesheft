@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>Бесплатная диагностика бизнеса | ARTGesheft</title>
+  <meta name="description" content="Короткий квиз о бизнесе, маркетинге и продажах. Подготовьте вводные для первой встречи с ARTGesheft.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Бесплатная диагностика бизнеса | ARTGesheft">
+  <meta property="og:description" content="Короткий квиз о бизнесе, маркетинге и продажах. Подготовьте вводные для первой встречи с ARTGesheft.">
+  <link rel="canonical" href="https://gallahad30.github.io/artgesheft/diagnostika/">
+  <link rel="icon" href="/artgesheft/assets/favicon.png">
+  <link rel="stylesheet" href="/artgesheft/assets/style.css">
+  <script src="/artgesheft/assets/site.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a href="/artgesheft/" class="brand" aria-label="ARTGesheft, главная"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ART<span class="brand-light">Gesheft</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Меню <span aria-hidden="true"></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Гайд</a></nav>
+      <a class="button header-action" href="/artgesheft/diagnostika/">Бесплатная диагностика</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap"><nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/artgesheft/">Главная</a></li><li aria-current="page">Бесплатная диагностика</li></ol></nav></div>
+    <section class="wrap quiz-layout">
+      <div class="quiz-intro">
+        <h1>Бесплатная диагностика бизнеса</h1><p class="lead">Ответьте на вопросы о бизнесе и соберите бриф для первой встречи.</p>
+        <div class="quiz-note"><h2>Что обсудим на встрече</h2>
+          <ul><li>Как приходят клиенты и что происходит с заявками</li><li>Какие процессы требуют ручной работы</li><li>С чего начать и как измерить эффект</li></ul>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <noscript><p>Включите JavaScript в браузере, чтобы пройти квиз.</p></noscript>
+        <form id="quiz" data-endpoint="" hidden>
+          <div class="quiz-progress">
+            <span id="step-count" aria-live="polite">Шаг 1 из 3</span>
+            <progress id="step-progress" value="1" max="3" aria-label="Прогресс квиза"></progress>
+          </div>
+          <fieldset data-step>
+            <legend tabindex="-1">Что хотите улучшить?</legend><div class="choices"><label class="choice"><input type="radio" name="goal" value="marketing" required><span>Комплексный маркетинг</span></label><label class="choice"><input type="radio" name="goal" value="traffic" required><span>Привлечь больше заявок</span></label><label class="choice"><input type="radio" name="goal" value="automation" required><span>Настроить CRM и автоматизацию</span></label><label class="choice"><input type="radio" name="goal" value="development" required><span>Сделать сайт, приложение или бота</span></label><label class="choice"><input type="radio" name="goal" value="social" required><span>Развивать соцсети</span></label><label class="choice"><input type="radio" name="goal" value="abonementy" required><span>Запустить приложение для абонементов</span></label><label class="choice"><input type="radio" name="goal" value="guide" required><span>Обсудить результаты чек-листа</span></label><label class="choice"><input type="radio" name="goal" value="unknown" required><span>Пока нужно определить приоритет</span></label></div>
+          </fieldset>
+          <fieldset data-step hidden disabled>
+            <legend tabindex="-1">Расскажите о бизнесе</legend>
+            <label>Название и сфера<input name="business" required maxlength="180" placeholder="Например, студия пилатеса"></label>
+            <label>Какую проблему хотите решить?<textarea name="problem" required maxlength="1000" rows="4" placeholder="Например, заявки приходят, но теряются до оплаты"></textarea></label>
+          </fieldset>
+          <fieldset data-step hidden disabled>
+        <legend>Что ещё важно учесть?</legend>
+        <label>Текущая CRM или каналы продвижения <span class="optional">(по желанию)</span><input name="tools" maxlength="220" placeholder="Например, GoCRM и VK"></label>
+        <label>Ссылка на сайт или соцсети <span class="optional">(по желанию)</span><input name="website" maxlength="350"></label>
+        <p class="form-help">Бриф можно скачать в текстовом формате.</p>
+        </fieldset>
+          <p class="quiz-error" role="status" hidden></p>
+          <div class="quiz-actions">
+            <button type="button" class="button button-quiet" id="quiz-back" hidden>Назад</button>
+            <button type="submit" class="button button-primary" id="quiz-next" data-submit="Собрать бриф">Далее</button>
+          </div>
+        </form>
+        <section class="quiz-result" id="quiz-result" hidden>
+          <h2 tabindex="-1"></h2><p class="result-description"></p>
+          <pre id="brief-preview" hidden></pre>
+          <div class="actions">
+            <button type="button" class="button button-primary" id="download-brief" hidden>Скачать бриф</button>
+            <button type="button" class="button button-quiet" id="edit-brief" hidden>Изменить ответы</button>
+            <a class="button button-quiet" href="/artgesheft/uslugi/">Вернуться к услугам</a>
+          </div>
+        </section>
+      </div>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <div><a href="/artgesheft/" class="brand" aria-label="ARTGesheft, главная"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ART<span class="brand-light">Gesheft</span></span></a><p>Маркетинг, разработка и автоматизация</p></div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Бесплатный гайд</a>
+        <a href="/artgesheft/diagnostika/">Диагностика</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">© ARTGesheft</div>
+  </footer>
+</body>
+</html>

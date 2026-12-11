@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gallahad30.github.io/artgesheft/sitemap.xml
