@@ -26,6 +26,96 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") setMenu(false, true);
 });
 
+const reflectionMotion = matchMedia(
+  "(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+);
+const introAnimations = new Set(["stage-camera", "wordmark-shine", "reveal-stage-card"]);
+
+for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-service-panel a, .service-card")) {
+  const isMetalMark = surface.classList.contains("metal-pointer-frame");
+  const stage = isMetalMark ? surface.closest(".stage-intro") : null;
+  let pointer;
+  let target;
+  let position;
+  let pendingFrame = 0;
+  let lastFrameTime = 0;
+
+  function drawReflection(time) {
+    pendingFrame = 0;
+    if (!pointer || !reflectionMotion.matches) return;
+
+    const active = surface.classList.contains("has-live-reflection");
+    if (stage && !active && stage.getAnimations({ subtree: true }).some((animation) =>
+      introAnimations.has(animation.animationName) &&
+      (animation.pending || animation.playState === "running"),
+    )) return;
+
+    if (!target) {
+      const { left, top, width, height } = surface.getBoundingClientRect();
+      if (!width || !height) return;
+      target = {
+        x: Math.max(0, Math.min(width, pointer.x - left)),
+        y: Math.max(0, Math.min(height, pointer.y - top)),
+        width,
+        height,
+      };
+    }
+
+    position ??= { x: target.width / 2, y: target.height / 2 };
+    const dx = target.x - position.x;
+    const dy = target.y - position.y;
+    const reached = Math.hypot(dx, dy) < .5;
+    const elapsed = lastFrameTime ? Math.min(time - lastFrameTime, 35) : 16;
+    const ease = reached ? 1 : 1 - Math.exp(-elapsed / 80);
+    position.x += dx * ease;
+    position.y += dy * ease;
+
+    surface.style.setProperty("--live-reflection-x", `${position.x.toFixed(2)}px`);
+    surface.style.setProperty("--live-reflection-y", `${position.y.toFixed(2)}px`);
+
+    const horizontal = Math.max(-1, Math.min(1, (2 * position.x) / target.width - 1));
+    const vertical = Math.max(-1, Math.min(1, (2 * position.y) / target.height - 1));
+    if (isMetalMark) {
+      const angle = Math.min(4.5, 4 * Math.hypot(horizontal, vertical));
+      const tilt = angle < .1 ? "y 0deg" : `${-vertical} ${horizontal} 0 ${angle}deg`;
+      surface.style.setProperty("--metal-pointer-tilt", tilt);
+    } else {
+      const pitch = (-vertical * 3).toFixed(2);
+      const yaw = (horizontal * 3.5).toFixed(2);
+      surface.style.setProperty("--service-card-tilt", `rotateX(${pitch}deg) rotateY(${yaw}deg)`);
+    }
+
+    if (!active) surface.classList.add("has-live-reflection");
+    lastFrameTime = reached ? 0 : time;
+    if (!reached) queueReflection();
+  }
+
+  function queueReflection() {
+    if (!pendingFrame) pendingFrame = requestAnimationFrame(drawReflection);
+  }
+
+  function clearReflection() {
+    pointer = target = undefined;
+    cancelAnimationFrame(pendingFrame);
+    pendingFrame = lastFrameTime = 0;
+    surface.classList.remove("has-live-reflection");
+    surface.style.removeProperty(isMetalMark ? "--metal-pointer-tilt" : "--service-card-tilt");
+  }
+
+  surface.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || !reflectionMotion.matches) return;
+    pointer = { x: event.clientX, y: event.clientY };
+    target = undefined;
+    queueReflection();
+  }, { passive: true });
+  surface.addEventListener("pointerleave", clearReflection);
+  surface.addEventListener("pointercancel", clearReflection);
+  reflectionMotion.addEventListener("change", clearReflection);
+  stage?.addEventListener("animationend", (event) => {
+    if (pointer && introAnimations.has(event.animationName)) queueReflection();
+  });
+}
+
 const printGuide = document.querySelector("#print-guide");
 if (printGuide) {
   printGuide.hidden = false;
