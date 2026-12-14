@@ -494,6 +494,14 @@ progress::-moz-progress-bar { background: var(--action); }
   gap: clamp(12px, 1.7svh, 24px);
   width: var(--stage-lockup-width);
 }
+/* On touch screens one pre-rendered image replaces the clipped metal layers. */
+@media (width < 768px), (any-pointer: coarse) {
+  .stage-lockup {
+    aspect-ratio: 768 / 844;
+    background: #000 url(stage-logo-static.webp) center / contain no-repeat;
+  }
+  .stage-lockup > * { display: none; }
+}
 .metal-pointer-frame { width: 100%; }
 .metal-pointer-light, .metal-contact-trace { display: none; }
 .metal-mark {
