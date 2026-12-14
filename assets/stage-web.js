@@ -1,11 +1,11 @@
 (() => {
   const canvas = document.querySelector(".stage-web");
-  const context = canvas?.getContext("2d");
-  if (!context) return;
+  if (!canvas) return;
+  let context;
 
   const stage = canvas.closest(".logo-stage");
   const intro = stage.closest(".stage-intro");
-  const desktop = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const desktop = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)");
   const mark = stage.querySelector(".metal-mark");
   const pulseDuration = 760;
   let width = 0;
@@ -88,6 +88,9 @@
     height = canvas.clientHeight;
     if (!width || !height) return;
 
+    context ??= canvas.getContext("2d");
+    if (!context) return;
+
     const pixelRatio = Math.min(window.devicePixelRatio, 1.75);
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
@@ -98,7 +101,7 @@
 
   function draw(time) {
     nextFrame = 0;
-    if (!desktop.matches || !knots.length) return;
+    if (!desktop.matches || !context || !knots.length) return;
 
     const elapsed = lastTime ? Math.min(36, time - lastTime) : 16;
     const ease = 1 - Math.exp(-elapsed / (pointer ? 145 : 245));

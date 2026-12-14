@@ -392,8 +392,12 @@ progress::-moz-progress-bar { background: var(--action); }
   .guide-hero .guide-paper { display: none; }
   .audiences li { grid-template-columns: 1fr; gap: 3px; padding-block: 13px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+@media (width < 768px), (any-pointer: coarse), (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 @media print {
   .site-header, .site-footer, .stage-intro, .breadcrumbs, .guide-hero .actions, .guide-paper, .guide-body + .section, .skip { display: none !important; }
@@ -478,7 +482,7 @@ progress::-moz-progress-bar { background: var(--action); }
   from { opacity: .32; }
   to { opacity: .94; }
 }
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) {
   .stage-web {
     display: block;
     animation: network-appear 1.1s ease-out both;
@@ -669,13 +673,13 @@ progress::-moz-progress-bar { background: var(--action); }
 }
 .stage-service-panel a:focus-visible { outline-color: #fff; }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
   .service-card:hover { border-color: #71716a; background: #fdfcf8; }
   .service-card:hover .card-link { text-decoration-color: currentColor; }
   .card-app:hover { background: #32322f; border-color: #777; }
   .stage-service-panel a:hover { border-color: #878787; background: #1c1c1c; }
 }
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) {
   :is(.service-card, .stage-service-panel a) {
     position: relative;
     isolation: isolate;
@@ -777,7 +781,7 @@ progress::-moz-progress-bar { background: var(--action); }
     transform: none;
   }
 }
-@media (min-width: 1140px) and (min-height: 650px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1140px) and (min-height: 650px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) {
   .stage-service-right { --side-offset: .06s; }
   .stage-service-panel > li {
     border-radius: var(--corner);
@@ -973,7 +977,7 @@ progress::-moz-progress-bar { background: var(--action); }
     transform: none;
   }
 }
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) {
   /* Sample the rotating silhouette in screen space, including its narrow rim. */
   .metal-contour {
     position: absolute;
