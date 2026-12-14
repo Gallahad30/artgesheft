@@ -12,8 +12,10 @@
   let height = 0;
   let knots = [];
   let threads = [];
+  let pointerSample;
   let pointer;
   let attractionCenter;
+  let lastPointerMove = -Infinity;
   let nextFrame = 0;
   let lastTime = 0;
   let pulseStart;
@@ -80,7 +82,7 @@
   function resize() {
     cancelAnimationFrame(nextFrame);
     nextFrame = lastTime = 0;
-    pointer = attractionCenter = undefined;
+    pointerSample = pointer = attractionCenter = undefined;
     pulseStart = undefined;
     if (!desktop.matches) return;
 
@@ -91,7 +93,7 @@
     context ??= canvas.getContext("2d");
     if (!context) return;
 
-    const pixelRatio = Math.min(window.devicePixelRatio, 1.75);
+    const pixelRatio = Math.min(window.devicePixelRatio, 1.25);
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
@@ -103,18 +105,35 @@
     nextFrame = 0;
     if (!desktop.matches || !context || !knots.length) return;
 
-    const elapsed = lastTime ? Math.min(36, time - lastTime) : 16;
-    const ease = 1 - Math.exp(-elapsed / (pointer ? 145 : 245));
+    const elapsed = lastTime ? time - lastTime : 16;
+    const atContact = pulseStart !== undefined && time < pulseStart + pulseDuration;
+    if ((atContact || time - lastPointerMove > 750) && elapsed < 31 && lastTime) {
+      queueDraw();
+      return;
+    }
+    // Read layout once per draw and use the latest pointer sample.
+    if (pointerSample) {
+      const bounds = stage.getBoundingClientRect();
+      const x = pointerSample.x - bounds.left;
+      const y = pointerSample.y - bounds.top;
+      if (x >= 0 && x <= bounds.width && y >= 0 && y <= bounds.height) {
+        pointer = { x, y };
+      } else {
+        release();
+      }
+    }
+    const step = Math.min(36, elapsed);
+    const ease = 1 - Math.exp(-step / (pointer ? 145 : 245));
     let cursorSpeed = 0;
     if (pointer) {
       attractionCenter ??= { ...pointer };
-      const follow = 1 - Math.exp(-elapsed / 90);
+      const follow = 1 - Math.exp(-step / 90);
       cursorSpeed = Math.min(1, Math.hypot(pointer.x - attractionCenter.x, pointer.y - attractionCenter.y) / 65);
       attractionCenter.x += (pointer.x - attractionCenter.x) * follow;
       attractionCenter.y += (pointer.y - attractionCenter.y) * follow;
     }
     const reach = Math.min(260, Math.max(165, width * .18));
-    driftTime += elapsed / 1000;
+    driftTime += step / 1000;
     for (const knot of knots) {
       const amplitude = knot.pinned ? 0 : (10 + 16 * knot.depth) * knot.tint;
       const phaseTime = driftTime * (.78 + .46 * knot.depth);
@@ -134,20 +153,21 @@
       const drive = 680 * cursorSpeed * nearby * nearby;
       const acceleration = drive + 95 * tension / Math.max(1, knot.neighbors.length)
         - 32 * knot.ripple - 7.2 * knot.velocity;
-      if (!knot.pinned) knot.velocity += acceleration * elapsed / 1000;
+      if (!knot.pinned) knot.velocity += acceleration * step / 1000;
     }
     for (const knot of knots) {
-      knot.ripple += knot.velocity * elapsed / 1000;
+      knot.ripple += knot.velocity * step / 1000;
     }
 
-    const progress = pulseStart === undefined ? 1 : Math.min(1, (time - pulseStart) / pulseDuration);
-    const sweeping = progress < 1;
+    const progress = pulseStart === undefined ? 1 : Math.min(1, Math.max(0, (time - pulseStart) / pulseDuration));
+    const sweeping = progress > 0 && progress < 1;
     const pulseStrength = sweeping ? Math.sin(Math.PI * Math.max(0, progress)) : 0;
 
     context.clearRect(0, 0, width, height);
     context.lineCap = "round";
     // A single moving light cuts across every curve in the same coordinate space.
     let pulse;
+    const pulsePath = sweeping ? new Path2D() : null;
     if (sweeping) {
       const gx = .63 / width;
       const gy = -.37 / height;
@@ -169,19 +189,25 @@
       const dx = to.x - from.x;
       const dy = to.y - from.y;
       const rippleBend = (from.ripple + to.ripple) * .5 / Math.max(1, Math.hypot(dx, dy));
-      context.quadraticCurveTo(midX - dy * (bend + rippleBend), midY + dx * (bend + rippleBend), to.x, to.y);
+      const controlX = midX - dy * (bend + rippleBend);
+      const controlY = midY + dx * (bend + rippleBend);
+      context.quadraticCurveTo(controlX, controlY, to.x, to.y);
       context.lineWidth = lineWidth;
       context.strokeStyle = `rgba(214, 221, 231, ${brightness})`;
       context.stroke();
-      if (pulse) {
-        context.strokeStyle = pulse;
-        context.lineWidth = 3.6;
-        context.globalAlpha = .16;
-        context.stroke();
-        context.globalAlpha = 1;
-        context.lineWidth = 1.25;
-        context.stroke();
+      if (pulsePath) {
+        pulsePath.moveTo(from.x, from.y);
+        pulsePath.quadraticCurveTo(controlX, controlY, to.x, to.y);
       }
+    }
+    if (pulsePath) {
+      context.strokeStyle = pulse;
+      context.lineWidth = 3.6;
+      context.globalAlpha = .16;
+      context.stroke(pulsePath);
+      context.globalAlpha = 1;
+      context.lineWidth = 1.25;
+      context.stroke(pulsePath);
     }
 
     for (let index = 0; index < knots.length; index += 2) {
@@ -203,28 +229,21 @@
   }
 
   function release() {
-    if (!pointer) return;
-    pointer = attractionCenter = undefined;
+    if (!pointerSample) return;
+    pointerSample = pointer = attractionCenter = undefined;
     queueDraw();
   }
 
   intro.addEventListener("pointermove", (event) => {
     if (!desktop.matches || event.pointerType !== "mouse") return;
 
-    const bounds = stage.getBoundingClientRect();
-    const x = event.clientX - bounds.left;
-    const y = event.clientY - bounds.top;
-    if (x < 0 || x > bounds.width || y < 0 || y > bounds.height) {
-      release();
-      return;
-    }
-
-    pointer = { x, y };
+    pointerSample = { x: event.clientX, y: event.clientY };
+    lastPointerMove = performance.now();
     queueDraw();
   }, { passive: true });
   mark.addEventListener("animationstart", (event) => {
     if (!desktop.matches || event.animationName !== "contact-glow") return;
-    pulseStart = performance.now();
+    pulseStart = performance.now() + 65;
     queueDraw();
   });
   intro.addEventListener("pointerleave", release);
@@ -237,7 +256,7 @@
     } else {
       cancelAnimationFrame(nextFrame);
       nextFrame = lastTime = 0;
-      pointer = attractionCenter = undefined;
+      pointerSample = pointer = attractionCenter = undefined;
     }
   }
   new IntersectionObserver(([entry]) => {

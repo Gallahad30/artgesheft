@@ -556,23 +556,18 @@ progress::-moz-progress-bar { background: var(--action); }
   border-radius: 50%;
   background: radial-gradient(circle, #fff 1%, #edf1f5 8%, #d7e0e97d 27%, #bcc9d52a 47%, transparent 69%);
 }
-.metal-spark {
-  --angle: calc(var(--direction) + var(--spread));
+.spark-cluster::after {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--length);
-  height: 1.5px;
-  border-radius: 100px;
+  inset: 0 auto auto 0;
+  width: 26px;
+  height: 13px;
+  content: "";
   opacity: 0;
-  transform-origin: 0 50%;
-  background: linear-gradient(90deg, #c2c7cd00, #cbd0d5a8 48%, #fafafa);
-  box-shadow: 0 0 5px #e5e8ec59;
+  transform-origin: left center;
+  background:
+    linear-gradient(90deg, transparent, #ecf2fa) left 2px / 24px 1px no-repeat,
+    linear-gradient(90deg, transparent, #b4c4d6) left 8px / 15px 1px no-repeat;
 }
-.metal-spark:nth-child(1) { --spread: -37deg; --length: 11px; --travel: 44px; --drift: -9px; --stagger: .028s; }
-.metal-spark:nth-child(2) { --spread: -12deg; --length: 17px; --travel: 73px; --drift: 6px; --stagger: 0s; }
-.metal-spark:nth-child(3) { --spread: 12deg; --length: 13px; --travel: 58px; --drift: 11px; --stagger: .047s; }
-.metal-spark:nth-child(4) { --spread: 35deg; --length: 8px; --travel: 37px; --drift: -5px; --stagger: .016s; }
 .metal-outlines { position: absolute; }
 .metal-piece {
   position: absolute;
@@ -614,16 +609,6 @@ progress::-moz-progress-bar { background: var(--action); }
   background-blend-mode: soft-light, normal, normal;
   background-size: 384px 384px, cover, 112% auto;
   background-position: var(--texture-position), center, var(--texture-position);
-}
-.metal-piece::after {
-  z-index: 2;
-  position: absolute;
-  inset: 0;
-  content: "";
-  opacity: 0;
-  background: linear-gradient(108deg, transparent 33%, #e3ebef12 41%,
-    #f2f6fa52 49%, #f8fbff64 50%, #d0dae627 54%, transparent 63%);
-  mix-blend-mode: screen;
 }
 .stage-down {
   position: absolute;
@@ -876,20 +861,18 @@ progress::-moz-progress-bar { background: var(--action); }
   84%, to { transform: none; }
 }
 @keyframes turn-bevel-light {
-  from { transform: translateX(var(--light-entry)) rotate(var(--light-roll)); }
-  to { transform: translateX(-22%) rotate(0deg); }
+  from { transform: translateX(var(--light-entry)) rotate(var(--light-roll)); transform-origin: center; }
+  to { transform: translateX(-22%) rotate(0deg); transform-origin: center; }
 }
 @keyframes turn-metal-face {
   from { transform: translate(var(--cut-x), var(--cut-y)) scale(.968); }
   80%, to { transform: translateY(-.24%) scale(.981); }
 }
 @keyframes flight-light {
-  0% { filter: brightness(.49) contrast(1.08); }
-  19% { filter: brightness(.64) contrast(1.07); }
-  43% { filter: brightness(.91) contrast(1.035); }
-  66% { filter: brightness(1.13) contrast(1.025); }
-  83% { filter: brightness(1.035) contrast(1.01); }
-  100% { filter: none; }
+  0% { opacity: .54; }
+  19% { opacity: .67; }
+  43% { opacity: .91; }
+  66%, to { opacity: 1; }
 }
 @keyframes assemble-logo {
   0% {
@@ -916,27 +899,15 @@ progress::-moz-progress-bar { background: var(--action); }
   to { translate: 0 0; }
 }
 @keyframes resolve-cut-grain {
-  from { filter: blur(1.05px); opacity: .38; }
-  52% { filter: blur(.74px); opacity: .48; }
-  80%, to { filter: blur(.32px); opacity: .65; }
+  from { opacity: .32; }
+  52% { opacity: .47; }
+  80%, to { opacity: .65; }
 }
 @keyframes polish-assembled-bevel {
-  from { transform: translateX(-22%) scaleX(1); opacity: 1; }
+  from { transform: translateX(-22%) scaleX(1); opacity: 1; transform-origin: center bottom; }
   45%, 53% { transform: translateX(42%) scaleX(1); opacity: .83; }
-  69%, to { transform: translateX(49.45%) scaleX(.045); opacity: .88; }
-}
-/* The last cut occupies the lower third of the blade's bounding box. */
-@keyframes extinguish-rim {
-  from, 53% { mask-position: 0 100%; }
-  69%, 74% { mask-position: 0 33%; }
-  to { mask-position: 0 -9%; }
-}
-/* All three clips share the mark's coordinate space once seated. */
-@keyframes seat-highlight {
-  from { transform: translateX(-22%); opacity: 0; }
-  12% { opacity: .72; }
-  45%, 53% { transform: translateX(42%); opacity: .36; }
-  69%, to { transform: translateX(49.45%) scaleX(.045); opacity: 0; }
+  69%, 74% { transform: translateX(49.45%) scale(.045, 1); opacity: .88; }
+  to { transform: translateX(49.45%) scale(.045, .02); opacity: 0; transform-origin: center bottom; }
 }
 @keyframes contact-glow {
   0% { transform: translate(-50%, -50%) scale(.54); opacity: 0; }
@@ -945,10 +916,10 @@ progress::-moz-progress-bar { background: var(--action); }
   100% { transform: translate(-50%, -50%) scale(1.42); opacity: 0; }
 }
 @keyframes trace-contact-edge {
-  from { opacity: 0; stroke-dashoffset: .33; }
+  from { opacity: 0; }
   12% { opacity: .98; }
   68% { opacity: .64; }
-  to { opacity: 0; stroke-dashoffset: -1.04; }
+  to { opacity: 0; }
 }
 @keyframes seam-flash {
   0% { opacity: 0; transform: scale(.38); }
@@ -957,19 +928,9 @@ progress::-moz-progress-bar { background: var(--action); }
   100% { opacity: 0; transform: scale(1.4); }
 }
 @keyframes seam-spark {
-  0% {
-    opacity: 0;
-    transform: rotate(var(--angle)) translateX(0) scaleX(.2);
-  }
-  16% { opacity: .95; }
-  38% {
-    opacity: .72;
-    transform: rotate(var(--angle)) translateX(calc(var(--travel) * .48)) scaleX(1.14);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(var(--angle)) translate(var(--travel), var(--drift)) scaleX(.38);
-  }
+  from { transform: rotate(var(--direction)) translateX(0) scaleX(.3); opacity: 0; }
+  21% { opacity: .84; }
+  to { transform: rotate(var(--direction)) translateX(50px) scaleX(.55); opacity: 0; }
 }
 @keyframes wordmark-shine {
   from { background-position: 100% 50%, var(--wordmark-position); }
@@ -986,13 +947,12 @@ progress::-moz-progress-bar { background: var(--action); }
   }
 }
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) {
-  /* Sample the rotating silhouette in screen space, including its narrow rim. */
+  /* Keep each moving blade in its own perspective plane. */
   .metal-contour {
     position: absolute;
     inset: 0;
     pointer-events: none;
     perspective: 950px;
-    filter: blur(.48px);
   }
   .metal-contour > .metal-piece { pointer-events: auto; }
   .metal-mark {
@@ -1006,24 +966,20 @@ progress::-moz-progress-bar { background: var(--action); }
         #92999c 8.5px, #757a7e 11px, #a1a7aa 15px, #797d80 19px);
     background-size: 310px 250px, auto;
     mix-blend-mode: overlay;
+
     animation: resolve-cut-grain var(--assembly-duration) ease-in-out var(--arrival) both;
   }
   .metal-bevel::after {
-    mix-blend-mode: hard-light;
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     background: linear-gradient(108deg, transparent 32%, #b4c0cd55 43%,
-      #d6e0eff2 48%, #e3ebf4eb 50%, #bdc9d98c 53%, transparent 62%);
-    mask-image: linear-gradient(to bottom, transparent 46%, black 50%);
-    mask-size: 100% 200%;
-    mask-repeat: no-repeat;
-    mask-position: 0 100%;
+      #d6e0efc9 48%, #e3ebf4de 50%, #bdc9d98c 53%, transparent 62%);
+    transform-origin: center bottom;
     animation: turn-bevel-light calc(var(--contact) - var(--arrival)) cubic-bezier(.4, .04, .3, 1)
         var(--arrival) both,
-      polish-assembled-bevel var(--seam-sweep) var(--contact) forwards,
-      extinguish-rim var(--polish-duration) linear var(--contact) forwards;
+      polish-assembled-bevel var(--seam-sweep) var(--contact) forwards;
   }
   .metal-pointer-light {
     z-index: 3;
@@ -1048,11 +1004,9 @@ progress::-moz-progress-bar { background: var(--action); }
     animation: assemble-logo var(--assembly-duration) var(--arrival) both;
   }
   .metal-piece::before {
+    background-color: #101112;
     animation: flight-light var(--assembly-duration) ease-in-out var(--arrival) both,
       turn-metal-face var(--assembly-duration) ease-in-out var(--arrival) both;
-  }
-  .metal-piece::after {
-    animation: seat-highlight var(--seam-sweep) var(--contact) both;
   }
   .metal-mark::before {
     animation: contact-glow var(--impact-duration) ease-out var(--contact) both;
@@ -1070,21 +1024,19 @@ progress::-moz-progress-bar { background: var(--action); }
     stroke: #edf2f6;
     stroke-width: 1.45px;
     stroke-linecap: round;
-    filter: drop-shadow(0 0 3px #e3eaff);
+    opacity: 0;
+    animation: trace-contact-edge .62s ease-out calc(var(--contact) + .035s) both;
   }
   .metal-contact-trace path {
-    opacity: 0;
     stroke-dasharray: .26 1.25;
-    animation: trace-contact-edge .67s ease-out calc(var(--contact) + var(--trace-offset, 0s)) both;
+    stroke-dashoffset: -.15;
   }
-  .metal-contact-trace path:nth-child(2) { --trace-offset: .071s; }
-  .metal-contact-trace path:nth-child(3) { --trace-offset: .124s; }
   .spark-cluster { display: block; }
   .spark-cluster::before {
     animation: seam-flash .28s ease-out var(--contact) both;
   }
-  .metal-spark {
-    animation: seam-spark .37s ease-out calc(var(--contact) + var(--stagger)) both;
+  .spark-cluster::after {
+    animation: seam-spark .36s ease-out calc(var(--contact) + .025s) both;
   }
   .stage-wordmark {
     background-image: linear-gradient(109deg, #303030 38%, #303030 44%, #111 48%, #000 51%, #151515 54%, #303030 59%),

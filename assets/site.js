@@ -29,7 +29,7 @@ document.addEventListener("keydown", (event) => {
 const reflectionMotion = matchMedia(
   "(min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)",
 );
-const introAnimations = new Set(["stage-camera", "wordmark-shine", "reveal-stage-card"]);
+const introAnimations = new Set(["stage-camera", "polish-assembled-bevel", "wordmark-shine", "reveal-stage-card"]);
 
 for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-service-panel a, .service-card")) {
   const isMetalMark = surface.classList.contains("metal-pointer-frame");
@@ -38,6 +38,7 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
   let target;
   let position;
   let activeBlade;
+  let blockingAnimations;
   let pendingFrame = 0;
   let lastFrameTime = 0;
 
@@ -46,10 +47,12 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
     if (!pointer || !reflectionMotion.matches) return;
 
     const active = surface.classList.contains("has-live-reflection");
-    if (stage && !active && stage.getAnimations({ subtree: true }).some((animation) =>
-      introAnimations.has(animation.animationName) &&
-      (animation.pending || animation.playState === "running"),
-    )) return;
+    if (stage && !active) {
+      blockingAnimations ??= stage.getAnimations({ subtree: true }).filter((animation) =>
+        introAnimations.has(animation.animationName),
+      );
+      if (blockingAnimations.some((animation) => animation.pending || animation.playState === "running")) return;
+    }
 
     if (!target) {
       if (isMetalMark) {
@@ -123,7 +126,10 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
   }, { passive: true });
   surface.addEventListener("pointerleave", clearReflection);
   surface.addEventListener("pointercancel", clearReflection);
-  reflectionMotion.addEventListener("change", clearReflection);
+  reflectionMotion.addEventListener("change", () => {
+    blockingAnimations = undefined;
+    clearReflection();
+  });
   stage?.addEventListener("animationend", (event) => {
     if (pointer && introAnimations.has(event.animationName)) queueReflection();
   });
