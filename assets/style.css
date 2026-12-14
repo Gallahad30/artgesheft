@@ -414,8 +414,7 @@ progress::-moz-progress-bar { background: var(--action); }
   border-bottom-color: #282828;
 }
 .home-page .site-header .brand-symbol,
-.home-page .site-header .brand-wordmark,
-.stage-wordmark {
+.home-page .site-header .brand-wordmark {
   filter: contrast(1.17) invert(1);
   mix-blend-mode: screen;
 }
@@ -437,12 +436,14 @@ progress::-moz-progress-bar { background: var(--action); }
 .logo-stage :focus-visible { outline-color: #fff; }
 .stage-intro {
   --stage-lockup-width: min(88vw, max(11rem, calc(94svh - 173px)), 74rem);
-  --assembly-duration: 2.34s;
-  --last-arrival: .21s;
+  --assembly-duration: 2.12s;
+  --last-arrival: .16s;
   --assembly-complete: calc(var(--assembly-duration) + var(--last-arrival));
-  --contact: calc(var(--assembly-duration) * .76 + var(--last-arrival));
+  --contact: calc(var(--assembly-duration) * .8 + var(--last-arrival));
   --impact-duration: .82s;
-  --impact-complete: calc(var(--contact) + var(--impact-duration));
+  --polish-duration: 1.48s;
+  --seam-sweep: var(--polish-duration) ease-in-out;
+  --impact-complete: calc(var(--contact) + max(var(--impact-duration), var(--polish-duration)));
   --title-start: calc(max(var(--assembly-complete), var(--impact-complete)) + .045s);
   --title-reveal-duration: .68s;
   --title-shine-duration: .72s;
@@ -464,6 +465,25 @@ progress::-moz-progress-bar { background: var(--action); }
   background: #000;
   color: #fff;
 }
+.stage-web {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@keyframes network-appear {
+  from { opacity: .32; }
+  to { opacity: .94; }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stage-web {
+    display: block;
+    animation: network-appear 1.1s ease-out both;
+  }
+}
 .stage-lockup {
   display: grid;
   justify-items: center;
@@ -480,8 +500,7 @@ progress::-moz-progress-bar { background: var(--action); }
   transform-origin: 50% 57%;
   isolation: isolate;
 }
-.metal-mark::before,
-.metal-mark::after {
+.metal-mark::before {
   position: absolute;
   z-index: -1;
   top: 55%;
@@ -491,14 +510,13 @@ progress::-moz-progress-bar { background: var(--action); }
   content: "";
   opacity: 0;
   pointer-events: none;
+  background: radial-gradient(ellipse, #c1cad5 0%, #8995a490 21%, #626e7d32 40%, transparent 64%);
 }
-.metal-mark::before {
-  background: radial-gradient(ellipse, #c1cad5 0%, #8995a4a1 23%, #626e7d3b 46%, transparent 71%);
+.stage-wordmark {
+  width: min(65%, 35rem);
+  filter: contrast(1.28) invert(1) url(#stage-wordmark-ink);
+  mix-blend-mode: normal;
 }
-.metal-mark::after {
-  background: radial-gradient(ellipse closest-side, transparent 66%, #b0bac821 85%, #c8d1da91 94%, #edf2f791 97%, transparent 100%);
-}
-.stage-wordmark { width: min(65%, 35rem); }
 .spark-cluster {
   display: none;
   position: absolute;
@@ -551,25 +569,48 @@ progress::-moz-progress-bar { background: var(--action); }
   transform-origin: var(--origin);
   background: var(--edge);
 }
+.metal-bevel,
 .metal-piece::before {
   position: absolute;
   inset: 0;
   content: "";
   clip-path: var(--outline);
-  transform: scale(.988);
   transform-origin: var(--origin);
-  background-image: var(--finish), url(hero-graphite.webp);
-  background-size: cover, 112% auto;
-  background-position: center, var(--texture-position);
+}
+.metal-bevel {
+  transform: translateY(-.16%) scale(.992);
+  background: conic-gradient(from var(--pointer-streak-angle) at var(--origin),
+    #22262a, #999da0 16%, #eeeeeb 22%, #686b6d 30%, #303235 48%,
+    #aaaeb1 65%, #d4d5d3 71%, #4b4d50 79%, #22262a);
+}
+/* The face hides the middle of this finish, leaving grain only on the cut. */
+.metal-bevel::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  transform: rotate(var(--pointer-streak-angle));
+  background: url(brushed-grain.webp) var(--texture-position) / 190px 132px,
+    repeating-linear-gradient(0deg, #626262 0, #909090 1px, #999 1.5px, #777 3.5px);
+  background-blend-mode: soft-light;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.metal-piece::before {
+  z-index: 1;
+  transform: translateY(-.24%) scale(.981);
+  background-image: url(brushed-grain.webp), var(--finish), url(hero-graphite.webp);
+  background-blend-mode: soft-light, normal, normal;
+  background-size: 384px 384px, cover, 112% auto;
+  background-position: var(--texture-position), center, var(--texture-position);
 }
 .metal-piece::after {
+  z-index: 2;
   position: absolute;
   inset: 0;
   content: "";
   opacity: 0;
-  background: linear-gradient(115deg, transparent 35%, #c8d0d338 46%, #ffffffe0 51%, #b3bdc147 55%, transparent 67%);
-  background-size: 225% 100%;
-  background-repeat: no-repeat;
+  background: linear-gradient(108deg, transparent 33%, #e3ebef12 41%,
+    #f2f6fa52 49%, #f8fbff64 50%, #d0dae627 54%, transparent 63%);
   mix-blend-mode: screen;
 }
 .stage-down {
@@ -672,11 +713,11 @@ progress::-moz-progress-bar { background: var(--action); }
       var(--card-reflection-edge, #a6b2c367) 39%, transparent 70%);
   }
   :is(.service-card, .stage-service-panel a):hover {
-    transform: perspective(800px) translateY(-4px) var(--service-card-tilt, rotateX(0deg) rotateY(0deg));
+    transform: perspective(800px) translateY(-2px) var(--service-card-tilt, rotateX(0deg) rotateY(0deg));
     box-shadow: var(--card-lift-shadow, 0 9px 20px #1717161c);
   }
   :is(.card-app, .stage-service-panel a) {
-    --card-lift-shadow: 0 8px 22px #a9b6c42b;
+    --card-lift-shadow: 0 7px 16px #03050780;
     --card-reflection-center: #eef3ff65;
     --card-reflection-edge: #a7b6ce42;
     --card-rim-reflection: #edf4fb;
@@ -712,13 +753,13 @@ progress::-moz-progress-bar { background: var(--action); }
     max-width: 19rem;
   }
   .stage-service-left {
-    --card-entry: -34px;
+    --card-entry: -22px;
     grid-column: 1;
     justify-self: end;
     margin-bottom: clamp(25px, 5vw, 72px);
   }
   .stage-service-right {
-    --card-entry: 34px;
+    --card-entry: 22px;
     grid-column: 3;
     justify-self: start;
     margin-top: clamp(25px, 5vw, 72px);
@@ -728,27 +769,19 @@ progress::-moz-progress-bar { background: var(--action); }
   from {
     visibility: hidden;
     opacity: 0;
-    transform: translateY(var(--card-entry)) scale(.98);
-    box-shadow: 0 0 0 1px #dbe6f000;
+    transform: translateY(var(--card-entry));
   }
-  2% { visibility: visible; }
-  62% {
-    opacity: 1;
-    box-shadow: 0 0 0 1px #dbe6f054, 0 0 17px #b5c1d02c;
-  }
-  82% { transform: translateY(calc(var(--card-entry) * -.045)) scale(1.002); }
   to {
     visibility: visible;
     opacity: 1;
     transform: none;
-    box-shadow: none;
   }
 }
 @media (min-width: 1140px) and (min-height: 650px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .stage-service-right { --side-offset: .06s; }
   .stage-service-panel > li {
     border-radius: var(--corner);
-    animation: reveal-stage-card .52s cubic-bezier(.2, .67, .26, 1)
+    animation: reveal-stage-card .62s cubic-bezier(.18, .76, .24, 1)
       calc(var(--title-end) + var(--side-offset, 0s) + var(--card-offset, 0s)) both;
   }
   .stage-service-left > li:nth-child(2),
@@ -760,135 +793,154 @@ progress::-moz-progress-bar { background: var(--action); }
 /* Smooth masks follow the silhouette and are shared by the face and its rim. */
 .metal-piece-top {
   --outline: url(#blade-top);
+  --light-entry: 38%;
+  --light-roll: -25deg;
+  --cut-x: -.8%;
+  --cut-y: -.9%;
   --origin: 65% 35%;
-  --start-x: min(13vw, 22%);
+  --start-x: min(11vw, 19%);
   --start-y: -12%;
   --start-angle: 30deg;
   --pitch: -26deg;
-  --yaw: -56deg;
+  --yaw: -48deg;
   --depth: -225px;
   --arc: -6%;
-  --arrival: .09s;
+  --arrival: .075s;
   --edge: linear-gradient(123deg, #202020 21%, #c1c1c1 44%, #4e4e4e 67%, #1a1a1a 88%);
   --finish: linear-gradient(126deg, #0c0c0ce3 21%, #161616a3 36%, #a5a5a54d 49%, #252525a3 64%, #090909dc 78%);
   --texture-position: 73% 0%;
+  --pointer-streak-angle: 28deg;
 }
 .metal-piece-left {
   --outline: url(#blade-left);
+  --light-entry: -42%;
+  --light-roll: 32deg;
+  --cut-x: 1.1%;
+  --cut-y: -.45%;
   --origin: 24% 64%;
-  --start-x: max(-13vw, -23%);
+  --start-x: max(-12vw, -21%);
   --start-y: 5%;
   --start-angle: -32deg;
   --pitch: 24deg;
-  --yaw: 50deg;
+  --yaw: 44deg;
   --depth: -95px;
   --arc: 10%;
   --arrival: 0s;
   --edge: linear-gradient(39deg, #5e5e5e 3%, #d8d8d8 32%, #515151 50%, #222 65%);
   --finish: linear-gradient(49deg, #0d0d0ddc 4%, #47474770 29%, #c0c0c040 41%, #252525a9 53%, #121212e8 69%);
   --texture-position: 12% 41%;
+  --pointer-streak-angle: -54deg;
 }
 .metal-piece-bottom {
   --outline: url(#blade-bottom);
+  --light-entry: 26%;
+  --light-roll: 18deg;
+  --cut-x: -.7%;
+  --cut-y: -1.1%;
   --origin: 72% 76%;
-  --start-x: min(12vw, 21%);
+  --start-x: min(11vw, 19%);
   --start-y: 9%;
   --start-angle: 27deg;
   --pitch: 34deg;
-  --yaw: -41deg;
+  --yaw: -37deg;
   --depth: -180px;
   --arc: 12%;
   --arrival: var(--last-arrival);
   --edge: linear-gradient(13deg, #202020 9%, #777 36%, #d6d6d6 46%, #2a2a2a 75%);
   --finish: linear-gradient(12deg, #070707e6 11%, #242424aa 28%, #9696964d 42%, #333333a8 58%, #0e0e0ee1 77%);
   --texture-position: 82% 91%;
+  --pointer-streak-angle: 11deg;
 }
 
 @keyframes stage-camera {
-  0% {
-    transform: translateY(16px) rotate(-3deg) scale(.9);
-    animation-timing-function: cubic-bezier(.31, .04, .42, 1);
+  from {
+    transform: translateY(10px) scale(.944);
+    animation-timing-function: cubic-bezier(.28, .05, .43, 1);
   }
-  25% {
-    transform: translateY(8px) rotate(-1.8deg) scale(.93);
-    animation-timing-function: cubic-bezier(.59, .025, .66, .7);
+  47% {
+    transform: translateY(4px) scale(.971);
+    animation-timing-function: cubic-bezier(.35, .1, .32, 1);
   }
-  72% {
-    transform: translateY(-4px) rotate(.42deg) scale(1.034);
-    animation-timing-function: cubic-bezier(.22, .58, .47, 1);
-  }
-  80% {
-    transform: translateY(3px) rotate(-.16deg) scale(.99);
-    animation-timing-function: ease-out;
-  }
-  92% { transform: translateY(-1px) scale(1.004); }
-  100% { transform: none; }
+  84%, to { transform: none; }
+}
+@keyframes turn-bevel-light {
+  from { transform: translateX(var(--light-entry)) rotate(var(--light-roll)); }
+  to { transform: translateX(-22%) rotate(0deg); }
+}
+@keyframes turn-metal-face {
+  from { transform: translate(var(--cut-x), var(--cut-y)) scale(.968); }
+  80%, to { transform: translateY(-.24%) scale(.981); }
 }
 @keyframes flight-light {
-  0% { filter: brightness(.67); }
-  24% { filter: brightness(.86); }
-  53% { filter: brightness(1.25); }
-  72% { filter: brightness(.96); }
-  84% { filter: brightness(1.08); }
+  0% { filter: brightness(.49) contrast(1.08); }
+  19% { filter: brightness(.64) contrast(1.07); }
+  43% { filter: brightness(.91) contrast(1.035); }
+  66% { filter: brightness(1.13) contrast(1.025); }
+  83% { filter: brightness(1.035) contrast(1.01); }
   100% { filter: none; }
 }
 @keyframes assemble-logo {
   0% {
     transform: translate3d(var(--start-x), var(--start-y), var(--depth))
       rotateZ(var(--start-angle)) rotateX(var(--pitch)) rotateY(var(--yaw)) scale(.72);
-    animation-timing-function: cubic-bezier(.22, .56, .4, 1);
+    animation-timing-function: cubic-bezier(.48, 0, .72, .47);
   }
-  23% {
-    transform: translate3d(calc(var(--start-x) * 1.08), calc(var(--start-y) + var(--arc) * .58), calc(var(--depth) - 25px))
-      rotateZ(calc(var(--start-angle) * 1.2)) rotateX(calc(var(--pitch) * 1.04))
-      rotateY(calc(var(--yaw) * 1.06)) scale(.73);
-    animation-timing-function: cubic-bezier(.6, .015, .75, .55);
+  50% {
+    transform: translate3d(calc(var(--start-x) * .54), calc(var(--start-y) * .57 + var(--arc) * .35), -52px)
+      rotateZ(calc(var(--start-angle) * .46)) rotateX(calc(var(--pitch) * .32))
+      rotateY(calc(var(--yaw) * .38)) scale(.91);
+    animation-timing-function: cubic-bezier(.22, .44, .33, 1);
   }
-  58% {
-    transform: translate3d(calc(var(--start-x) * .42), calc(var(--start-y) * .45 + var(--arc)), -38px)
-      rotateZ(calc(var(--start-angle) * .49)) rotateX(calc(var(--pitch) * .43))
-      rotateY(calc(var(--yaw) * .35)) scale(.89);
-    animation-timing-function: cubic-bezier(.38, .12, .39, 1);
+  73% {
+    transform: translate3d(calc(var(--start-x) * .19), calc(var(--start-y) * .19), -9px)
+      rotateZ(calc(var(--start-angle) * .035)) rotateX(0deg) rotateY(0deg) scale(.993);
+    animation-timing-function: cubic-bezier(.54, .02, .87, .55);
   }
-  76% {
-    transform: translate3d(calc(var(--start-x) * -.075), calc(var(--start-y) * -.075), 7px)
-      rotateZ(calc(var(--start-angle) * -.064)) scale(1.006);
-    animation-timing-function: cubic-bezier(.22, .52, .45, 1);
-  }
-  88% {
-    transform: translate3d(calc(var(--start-x) * .019), calc(var(--start-y) * .019), 0)
-      rotateZ(calc(var(--start-angle) * .021)) scale(.999);
-    animation-timing-function: ease-out;
-  }
-  100% { transform: none; }
+  80%, 100% { transform: none; }
 }
+@keyframes seat-metal {
+  from { translate: 0 0; }
+  16% { translate: 0 2px; }
+  to { translate: 0 0; }
+}
+@keyframes resolve-cut-grain {
+  from { filter: blur(1.05px); opacity: .38; }
+  52% { filter: blur(.74px); opacity: .48; }
+  80%, to { filter: blur(.32px); opacity: .65; }
+}
+@keyframes polish-assembled-bevel {
+  from { transform: translateX(-22%) scaleX(1); opacity: 1; }
+  45%, 53% { transform: translateX(42%) scaleX(1); opacity: .83; }
+  69%, to { transform: translateX(49.45%) scaleX(.045); opacity: .88; }
+}
+/* The last cut occupies the lower third of the blade's bounding box. */
+@keyframes extinguish-rim {
+  from, 53% { mask-position: 0 100%; }
+  69%, 74% { mask-position: 0 33%; }
+  to { mask-position: 0 -9%; }
+}
+/* All three clips share the mark's coordinate space once seated. */
 @keyframes seat-highlight {
-  0% { background-position: 110% 50%; opacity: 0; }
-  29% { opacity: .55; }
-  52% { opacity: .79; }
-  75% { opacity: .32; }
-  100% { background-position: -17% 50%; opacity: 0; }
+  from { transform: translateX(-22%); opacity: 0; }
+  12% { opacity: .72; }
+  45%, 53% { transform: translateX(42%); opacity: .36; }
+  69%, to { transform: translateX(49.45%) scaleX(.045); opacity: 0; }
 }
 @keyframes contact-glow {
   0% { transform: translate(-50%, -50%) scale(.54); opacity: 0; }
-  22% { opacity: .23; }
+  9% { opacity: .24; }
+  35% { opacity: .11; }
   100% { transform: translate(-50%, -50%) scale(1.42); opacity: 0; }
-}
-@keyframes contact-wave {
-  0% { transform: translate(-50%, -50%) scale(.32); opacity: 0; }
-  18% { opacity: .39; }
-  57% { opacity: .14; }
-  100% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
 }
 @keyframes trace-contact-edge {
   from { opacity: 0; stroke-dashoffset: .33; }
-  24% { opacity: .95; }
+  12% { opacity: .98; }
   68% { opacity: .64; }
   to { opacity: 0; stroke-dashoffset: -1.04; }
 }
 @keyframes seam-flash {
   0% { opacity: 0; transform: scale(.38); }
-  22% { opacity: .93; }
+  10% { opacity: .95; }
   49% { opacity: .4; }
   100% { opacity: 0; transform: scale(1.4); }
 }
@@ -914,50 +966,84 @@ progress::-moz-progress-bar { background: var(--action); }
 @keyframes reveal-wordmark {
   from {
     opacity: 0;
-    clip-path: inset(0 46% 0 46%);
-    transform: translateY(12px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    clip-path: inset(0);
     transform: none;
   }
 }
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .metal-pointer-frame { perspective: 1450px; }
+  /* Sample the rotating silhouette in screen space, including its narrow rim. */
+  .metal-contour {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    perspective: 950px;
+    filter: blur(.48px);
+  }
+  .metal-contour > .metal-piece { pointer-events: auto; }
   .metal-mark {
-    rotate: var(--metal-pointer-tilt, y 0deg);
-    transition: rotate .24s cubic-bezier(.18, .73, .27, 1);
-    animation: stage-camera var(--assembly-complete) both;
+    animation: stage-camera var(--assembly-complete) both,
+      seat-metal .21s cubic-bezier(.2, .65, .29, 1) var(--contact);
+  }
+  .metal-bevel::before {
+    /* Keep each groove fixed to the cut as the highlight crosses it. */
+    background-image: url(brushed-grain.webp),
+      repeating-linear-gradient(0deg, #797d80 0, #a4aaad 2.8px, #82878b 5.3px,
+        #92999c 8.5px, #757a7e 11px, #a1a7aa 15px, #797d80 19px);
+    background-size: 310px 250px, auto;
+    mix-blend-mode: overlay;
+    animation: resolve-cut-grain var(--assembly-duration) ease-in-out var(--arrival) both;
+  }
+  .metal-bevel::after {
+    mix-blend-mode: hard-light;
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(108deg, transparent 32%, #b4c0cd55 43%,
+      #d6e0eff2 48%, #e3ebf4eb 50%, #bdc9d98c 53%, transparent 62%);
+    mask-image: linear-gradient(to bottom, transparent 46%, black 50%);
+    mask-size: 100% 200%;
+    mask-repeat: no-repeat;
+    mask-position: 0 100%;
+    animation: turn-bevel-light calc(var(--contact) - var(--arrival)) cubic-bezier(.4, .04, .3, 1)
+        var(--arrival) both,
+      polish-assembled-bevel var(--seam-sweep) var(--contact) forwards,
+      extinguish-rim var(--polish-duration) linear var(--contact) forwards;
   }
   .metal-pointer-light {
+    z-index: 3;
     display: block;
     position: absolute;
     top: 0;
     left: 0;
-    width: 54%;
-    height: 37%;
+    width: 63%;
+    height: 32%;
     pointer-events: none;
     opacity: 0;
     transform: translate(var(--live-reflection-x, 0px), var(--live-reflection-y, 0px))
-      translate(-50%, -50%) rotate(-19deg);
-    background: radial-gradient(ellipse, #f6f9ff84 0%, #d7e2f047 32%, #bac8d71e 52%, transparent 73%);
+      translate(-50%, -50%) rotate(var(--pointer-streak-angle));
+    background: linear-gradient(180deg, transparent 12%, #c1c8cf0b 28%, #d7e1e824 41%,
+      #eef3f657 49%, #f8fafc63 51%, #cbd4dd2b 56%, #9faab713 67%, transparent 88%);
+    mask-image: linear-gradient(90deg, transparent 2%, #0005 18%, #000 43%, #000 57%, #0005 82%, transparent 98%);
     mix-blend-mode: screen;
-    transition: opacity .24s ease-out;
+    transition: opacity .28s ease-out;
   }
-  .metal-pointer-frame.has-live-reflection .metal-pointer-light { opacity: .85; }
-  .metal-piece { animation: assemble-logo var(--assembly-duration) var(--arrival) both; }
+  .metal-piece.metal-reflection-active .metal-pointer-light { opacity: .73; }
+  .metal-piece {
+    animation: assemble-logo var(--assembly-duration) var(--arrival) both;
+  }
   .metal-piece::before {
-    animation: flight-light var(--assembly-duration) ease-in-out var(--arrival) both;
+    animation: flight-light var(--assembly-duration) ease-in-out var(--arrival) both,
+      turn-metal-face var(--assembly-duration) ease-in-out var(--arrival) both;
   }
   .metal-piece::after {
-    animation: seat-highlight .92s ease-out calc(var(--contact) - .18s) both;
+    animation: seat-highlight var(--seam-sweep) var(--contact) both;
   }
   .metal-mark::before {
     animation: contact-glow var(--impact-duration) ease-out var(--contact) both;
-  }
-  .metal-mark::after {
-    animation: contact-wave var(--impact-duration) cubic-bezier(.17, .58, .39, 1) var(--contact) both;
   }
   .metal-contact-trace {
     display: block;

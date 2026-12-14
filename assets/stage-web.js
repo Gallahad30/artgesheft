@@ -1,0 +1,247 @@
+(() => {
+  const canvas = document.querySelector(".stage-web");
+  const context = canvas?.getContext("2d");
+  if (!context) return;
+
+  const stage = canvas.closest(".logo-stage");
+  const intro = stage.closest(".stage-intro");
+  const desktop = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const mark = stage.querySelector(".metal-mark");
+  const pulseDuration = 760;
+  let width = 0;
+  let height = 0;
+  let knots = [];
+  let threads = [];
+  let pointer;
+  let attractionCenter;
+  let nextFrame = 0;
+  let lastTime = 0;
+  let pulseStart;
+  let driftTime = 0;
+  let inView = false;
+
+  function makeNetwork() {
+    // A fixed seed keeps the composition stable between visits and resizes.
+    let seed = 64271;
+    function random() {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    const columns = 12;
+    const rows = 8;
+    knots = [];
+    threads = [];
+    for (let row = 0; row < rows; row += 1) {
+      for (let column = 0; column < columns; column += 1) {
+        const u = ((column + random()) / columns) * 1.08 - .04;
+        const v = ((row + random()) / rows) * 1.12 - .06;
+        const distanceFromMark = Math.min(1, Math.hypot((u - .52) * 3.2, (v - .44) * 2.7));
+        if (random() < .11 + (1 - distanceFromMark) * .45) continue;
+        const x = u * width;
+        const y = v * height;
+        knots.push({
+          x, y, restX: x, restY: y, light: 0,
+          neighbors: [], ripple: 0, velocity: 0,
+          pinned: u < 0 || u > 1 || v < 0 || v > 1,
+          tint: .45 + distanceFromMark * .55,
+          depth: .5 + .5 * Math.sin(u * 8 - v * 4) * Math.cos(v * 5 + u),
+          driftPhase: 3.2 * u + 2.4 * v,
+          phase: .63 * u + .37 * (1 - v),
+          size: .45 + random() * .65,
+        });
+      }
+    }
+
+    const pairs = new Set();
+    const limit = Math.hypot(width / columns, height / rows) * 1.95;
+    for (const [index, from] of knots.entries()) {
+      const neighbors = knots.map((to, other) => ({
+        to, other, distance: Math.hypot(from.x - to.x, from.y - to.y),
+      })).filter(({ other, distance }) => other !== index && distance < limit)
+        .sort((a, b) => a.distance - b.distance);
+      const count = random() < .42 ? 3 : 2;
+      for (const { to, other } of neighbors.slice(0, count)) {
+        const key = index < other ? `${index}:${other}` : `${other}:${index}`;
+        if (pairs.has(key)) continue;
+        pairs.add(key);
+        from.neighbors.push(to);
+        to.neighbors.push(from);
+        const depth = (from.depth + to.depth) * .5;
+        threads.push({
+          lineWidth: .62 + depth * .54,
+          from, to, bend: (random() - .5) * .18,
+          alpha: (.085 + random() * .115) * (from.tint + to.tint) * .5 * (.74 + depth * .55),
+        });
+      }
+    }
+  }
+
+  function resize() {
+    cancelAnimationFrame(nextFrame);
+    nextFrame = lastTime = 0;
+    pointer = attractionCenter = undefined;
+    pulseStart = undefined;
+    if (!desktop.matches) return;
+
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !height) return;
+
+    const pixelRatio = Math.min(window.devicePixelRatio, 1.75);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    makeNetwork();
+    queueDraw();
+  }
+
+  function draw(time) {
+    nextFrame = 0;
+    if (!desktop.matches || !knots.length) return;
+
+    const elapsed = lastTime ? Math.min(36, time - lastTime) : 16;
+    const ease = 1 - Math.exp(-elapsed / (pointer ? 145 : 245));
+    let cursorSpeed = 0;
+    if (pointer) {
+      attractionCenter ??= { ...pointer };
+      const follow = 1 - Math.exp(-elapsed / 90);
+      cursorSpeed = Math.min(1, Math.hypot(pointer.x - attractionCenter.x, pointer.y - attractionCenter.y) / 65);
+      attractionCenter.x += (pointer.x - attractionCenter.x) * follow;
+      attractionCenter.y += (pointer.y - attractionCenter.y) * follow;
+    }
+    const reach = Math.min(260, Math.max(165, width * .18));
+    driftTime += elapsed / 1000;
+    for (const knot of knots) {
+      const amplitude = knot.pinned ? 0 : (10 + 16 * knot.depth) * knot.tint;
+      const phaseTime = driftTime * (.78 + .46 * knot.depth);
+      const baseX = knot.restX + amplitude * Math.sin(phaseTime * .17 + knot.driftPhase);
+      const baseY = knot.restY + amplitude * .72 * Math.cos(phaseTime * .14 - knot.driftPhase);
+      const dx = pointer ? attractionCenter.x - baseX : 0;
+      const dy = pointer ? attractionCenter.y - baseY : 0;
+      const nearby = pointer ? Math.max(0, 1 - Math.hypot(dx, dy) / reach) : 0;
+      const pull = knot.pinned ? 0 : nearby * nearby * (.49 + .56 * knot.depth);
+      knot.x += (baseX + dx * pull - knot.x) * ease;
+      knot.y += (baseY + dy * pull - knot.y) * ease;
+      knot.light += (nearby - knot.light) * ease;
+
+      // Read all displacements before advancing the wave across the graph.
+      let tension = 0;
+      for (const neighbor of knot.neighbors) tension += neighbor.ripple - knot.ripple;
+      const drive = 680 * cursorSpeed * nearby * nearby;
+      const acceleration = drive + 95 * tension / Math.max(1, knot.neighbors.length)
+        - 32 * knot.ripple - 7.2 * knot.velocity;
+      if (!knot.pinned) knot.velocity += acceleration * elapsed / 1000;
+    }
+    for (const knot of knots) {
+      knot.ripple += knot.velocity * elapsed / 1000;
+    }
+
+    const progress = pulseStart === undefined ? 1 : Math.min(1, (time - pulseStart) / pulseDuration);
+    const sweeping = progress < 1;
+    const pulseStrength = sweeping ? Math.sin(Math.PI * Math.max(0, progress)) : 0;
+
+    context.clearRect(0, 0, width, height);
+    context.lineCap = "round";
+    // A single moving light cuts across every curve in the same coordinate space.
+    let pulse;
+    if (sweeping) {
+      const gx = .63 / width;
+      const gy = -.37 / height;
+      const norm = gx * gx + gy * gy;
+      const start = progress - .37 - .115;
+      const end = progress - .37 + .045;
+      pulse = context.createLinearGradient(gx * start / norm, gy * start / norm,
+        gx * end / norm, gy * end / norm);
+      for (const [stop, strength] of [[0, 0], [.38, .12], [.69, .86], [.78, .61], [1, 0]]) {
+        pulse.addColorStop(stop, `rgba(223, 234, 246, ${strength * pulseStrength})`);
+      }
+    }
+    for (const { from, to, bend, alpha, lineWidth } of threads) {
+      const brightness = alpha + (from.light + to.light) * .14;
+      context.beginPath();
+      context.moveTo(from.x, from.y);
+      const midX = (from.x + to.x) * .5;
+      const midY = (from.y + to.y) * .5;
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const rippleBend = (from.ripple + to.ripple) * .5 / Math.max(1, Math.hypot(dx, dy));
+      context.quadraticCurveTo(midX - dy * (bend + rippleBend), midY + dx * (bend + rippleBend), to.x, to.y);
+      context.lineWidth = lineWidth;
+      context.strokeStyle = `rgba(214, 221, 231, ${brightness})`;
+      context.stroke();
+      if (pulse) {
+        context.strokeStyle = pulse;
+        context.lineWidth = 3.6;
+        context.globalAlpha = .16;
+        context.stroke();
+        context.globalAlpha = 1;
+        context.lineWidth = 1.25;
+        context.stroke();
+      }
+    }
+
+    for (let index = 0; index < knots.length; index += 2) {
+      const knot = knots[index];
+      const glint = pulseStrength * Math.max(0, 1 - Math.abs(knot.phase - progress) / .105);
+      const brightness = Math.min(.95, (.15 + knot.light * .45) * knot.tint + glint * .67);
+      context.fillStyle = `rgba(226, 232, 241, ${brightness})`;
+      context.beginPath();
+      context.arc(knot.x, knot.y, knot.size + knot.light * .8 + glint, 0, Math.PI * 2);
+      context.fill();
+    }
+
+    lastTime = time;
+    queueDraw();
+  }
+
+  function queueDraw() {
+    if (inView && !document.hidden && desktop.matches && !nextFrame) nextFrame = requestAnimationFrame(draw);
+  }
+
+  function release() {
+    if (!pointer) return;
+    pointer = attractionCenter = undefined;
+    queueDraw();
+  }
+
+  intro.addEventListener("pointermove", (event) => {
+    if (!desktop.matches || event.pointerType !== "mouse") return;
+
+    const bounds = stage.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    if (x < 0 || x > bounds.width || y < 0 || y > bounds.height) {
+      release();
+      return;
+    }
+
+    pointer = { x, y };
+    queueDraw();
+  }, { passive: true });
+  mark.addEventListener("animationstart", (event) => {
+    if (!desktop.matches || event.animationName !== "contact-glow") return;
+    pulseStart = performance.now();
+    queueDraw();
+  });
+  intro.addEventListener("pointerleave", release);
+  intro.addEventListener("pointercancel", release);
+  window.addEventListener("blur", release);
+  desktop.addEventListener("change", resize);
+  function syncPlayback() {
+    if (inView && !document.hidden) {
+      queueDraw();
+    } else {
+      cancelAnimationFrame(nextFrame);
+      nextFrame = lastTime = 0;
+      pointer = attractionCenter = undefined;
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncPlayback();
+  }).observe(stage);
+  document.addEventListener("visibilitychange", syncPlayback);
+  new ResizeObserver(resize).observe(stage);
+  resize();
+})();

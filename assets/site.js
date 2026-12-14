@@ -37,6 +37,7 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
   let pointer;
   let target;
   let position;
+  let activeBlade;
   let pendingFrame = 0;
   let lastFrameTime = 0;
 
@@ -51,6 +52,14 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
     )) return;
 
     if (!target) {
+      if (isMetalMark) {
+        const blade = document.elementFromPoint(pointer.x, pointer.y)?.closest(".metal-piece");
+        if (!blade || !surface.contains(blade)) {
+          clearReflection();
+          return;
+        }
+        lightBlade(blade);
+      }
       const { left, top, width, height } = surface.getBoundingClientRect();
       if (!width || !height) return;
       target = {
@@ -61,7 +70,7 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
       };
     }
 
-    position ??= { x: target.width / 2, y: target.height / 2 };
+    position ??= { x: target.x, y: target.y };
     const dx = target.x - position.x;
     const dy = target.y - position.y;
     const reached = Math.hypot(dx, dy) < .5;
@@ -73,15 +82,11 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
     surface.style.setProperty("--live-reflection-x", `${position.x.toFixed(2)}px`);
     surface.style.setProperty("--live-reflection-y", `${position.y.toFixed(2)}px`);
 
-    const horizontal = Math.max(-1, Math.min(1, (2 * position.x) / target.width - 1));
-    const vertical = Math.max(-1, Math.min(1, (2 * position.y) / target.height - 1));
-    if (isMetalMark) {
-      const angle = Math.min(4.5, 4 * Math.hypot(horizontal, vertical));
-      const tilt = angle < .1 ? "y 0deg" : `${-vertical} ${horizontal} 0 ${angle}deg`;
-      surface.style.setProperty("--metal-pointer-tilt", tilt);
-    } else {
-      const pitch = (-vertical * 3).toFixed(2);
-      const yaw = (horizontal * 3.5).toFixed(2);
+    if (!isMetalMark) {
+      const horizontal = Math.max(-1, Math.min(1, (2 * position.x) / target.width - 1));
+      const vertical = Math.max(-1, Math.min(1, (2 * position.y) / target.height - 1));
+      const pitch = (-vertical * 1.7).toFixed(2);
+      const yaw = (horizontal * 2.2).toFixed(2);
       surface.style.setProperty("--service-card-tilt", `rotateX(${pitch}deg) rotateY(${yaw}deg)`);
     }
 
@@ -94,12 +99,20 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
     if (!pendingFrame) pendingFrame = requestAnimationFrame(drawReflection);
   }
 
+  function lightBlade(blade) {
+    if (activeBlade === blade) return;
+    activeBlade?.classList.remove("metal-reflection-active");
+    activeBlade = blade;
+    activeBlade?.classList.add("metal-reflection-active");
+  }
+
   function clearReflection() {
-    pointer = target = undefined;
+    pointer = target = position = undefined;
     cancelAnimationFrame(pendingFrame);
     pendingFrame = lastFrameTime = 0;
     surface.classList.remove("has-live-reflection");
-    surface.style.removeProperty(isMetalMark ? "--metal-pointer-tilt" : "--service-card-tilt");
+    if (isMetalMark) lightBlade(undefined);
+    else surface.style.removeProperty("--service-card-tilt");
   }
 
   surface.addEventListener("pointermove", (event) => {
