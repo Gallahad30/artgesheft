@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Металлический логотип Артгешефт на чёрном фоне">
   <link rel="canonical" href="https://gallahad30.github.io/artgesheft/diagnostika/">
   <link rel="icon" type="image/jpeg" href="/artgesheft/assets/artgesheft-logo.jpeg">
-  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=fb5de98dba32">
-  <script src="/artgesheft/assets/site.js?v=a51a6f7cc165" defer></script>
+  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=4ee4334fb955">
+  <script src="/artgesheft/assets/site.js?v=8e264b914b8d" defer></script>
 
 
 </head>
@@ -31,7 +31,7 @@
         <span class="brand-wordmark" aria-hidden="true"></span>
     </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Меню <span aria-hidden="true"></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Гайд</a></nav>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Гайд</a><a href="https://t.me/Guru_Avito" aria-label="Написать в Telegram">Telegram</a></nav>
       <a class="button header-action" href="/artgesheft/diagnostika/">Бесплатная диагностика</a>
     </div>
   </header>
@@ -39,42 +39,49 @@
     <div class="wrap"><nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/artgesheft/">Главная</a></li><li aria-current="page">Бесплатная диагностика</li></ol></nav></div>
     <section class="wrap quiz-layout">
       <div class="quiz-intro">
-        <h1>Бесплатная диагностика бизнеса</h1><p class="lead">Ответьте на вопросы о бизнесе и соберите бриф для первой встречи.</p>
-        <div class="quiz-note"><h2>Что обсудим на встрече</h2>
-          <ul><li>Как приходят клиенты и что происходит с заявками</li><li>Какие процессы требуют ручной работы</li><li>С чего начать и как измерить эффект</li></ul>
+        <h1>Бесплатная диагностика бизнеса</h1>
+        <p class="lead">Разберём, где теряются заявки, что отнимает время у команды и с чего начать изменения.</p>
+        <div class="actions"><a class="button button-quiet" href="https://t.me/Guru_Avito">Написать в Telegram</a></div>
+        <div class="quiz-note"><h2>Что получите после встречи</h2>
+          <ul><li>Понимание, где в продажах или процессах искать причину проблемы.</li><li>Первый шаг, который стоит проверить в вашем бизнесе.</li><li>Показатель, по которому можно оценить эффект.</li></ul>
         </div>
       </div>
       <div class="quiz-card">
         <noscript><p>Включите JavaScript в браузере, чтобы пройти квиз.</p></noscript>
         <form id="quiz" data-endpoint="" hidden>
+          <p class="form-help">Заполните квиз за три шага и отправьте готовую заявку в Telegram.</p>
           <div class="quiz-progress">
             <span id="step-count" aria-live="polite">Шаг 1 из 3</span>
             <progress id="step-progress" value="1" max="3" aria-label="Прогресс квиза"></progress>
           </div>
           <fieldset data-step>
-            <legend tabindex="-1">Что хотите улучшить?</legend><div class="choices"><label class="choice"><input type="radio" name="goal" value="marketing" required><span>Комплексный маркетинг</span></label><label class="choice"><input type="radio" name="goal" value="traffic" required><span>Привлечь больше заявок</span></label><label class="choice"><input type="radio" name="goal" value="automation" required><span>Настроить CRM и автоматизацию</span></label><label class="choice"><input type="radio" name="goal" value="development" required><span>Сделать сайт, приложение или бота</span></label><label class="choice"><input type="radio" name="goal" value="social" required><span>Развивать соцсети</span></label><label class="choice"><input type="radio" name="goal" value="abonementy" required><span>Запустить приложение для абонементов</span></label><label class="choice"><input type="radio" name="goal" value="guide" required><span>Обсудить результаты чек-листа</span></label><label class="choice"><input type="radio" name="goal" value="unknown" required><span>Пока нужно определить приоритет</span></label></div>
+            <legend tabindex="-1">Что хотите улучшить?</legend><div class="choices"><label class="choice"><input type="radio" name="goal" value="marketing" data-question="На каком этапе, по вашим наблюдениям, теряются клиенты?" required><span>Комплексный маркетинг</span></label><label class="choice"><input type="radio" name="goal" value="traffic" data-question="Откуда сейчас приходят заявки?" required><span>Привлечь больше заявок</span></label><label class="choice"><input type="radio" name="goal" value="automation" data-question="Какую работу команда сейчас делает вручную?" required><span>Настроить CRM и автоматизацию</span></label><label class="choice"><input type="radio" name="goal" value="development" data-question="Что пользователь должен уметь сделать онлайн?" required><span>Сделать сайт, приложение или бота</span></label><label class="choice"><input type="radio" name="goal" value="social" data-question="Какие соцсети вы ведёте сейчас?" required><span>Развивать соцсети</span></label><label class="choice"><input type="radio" name="goal" value="abonementy" data-question="Где сейчас ведёте запись и учёт абонементов?" required><span>Запустить приложение для абонементов</span></label><label class="choice"><input type="radio" name="goal" value="guide" data-question="Что заметили, когда прошли чек-лист?" required><span>Обсудить результаты чек-листа</span></label><label class="choice"><input type="radio" name="goal" value="unknown" data-question="Где вы сейчас теряете больше всего времени?" required><span>Пока нужно определить приоритет</span></label></div>
           </fieldset>
           <fieldset data-step hidden disabled>
             <legend tabindex="-1">Расскажите о бизнесе</legend>
             <label>Название и сфера<input name="business" required maxlength="180" placeholder="Например, студия пилатеса"></label>
             <label>Какую проблему хотите решить?<textarea name="problem" required maxlength="1000" rows="4" placeholder="Например, заявки приходят, но теряются до оплаты"></textarea></label>
+            <label hidden id="quiz-context">
+              <span id="quiz-context-question"></span> <span class="optional">(по желанию)</span>
+              <input name="context" maxlength="220">
+            </label>
           </fieldset>
           <fieldset data-step hidden disabled>
-        <legend>Что ещё важно учесть?</legend>
-        <label>Текущая CRM или каналы продвижения <span class="optional">(по желанию)</span><input name="tools" maxlength="220" placeholder="Например, GoCRM и VK"></label>
-        <label>Ссылка на сайт или соцсети <span class="optional">(по желанию)</span><input name="website" maxlength="350"></label>
-        <p class="form-help">Бриф можно скачать в текстовом формате.</p>
+        <legend tabindex="-1">Как к вам обращаться?</legend>
+        <label>Ваше имя<input name="name" autocomplete="name" required maxlength="100"></label>
+        <p class="form-help">Подготовим сообщение с вашими ответами для Telegram.</p>
         </fieldset>
           <p class="quiz-error" role="status" hidden></p>
           <div class="quiz-actions">
             <button type="button" class="button button-quiet" id="quiz-back" hidden>Назад</button>
-            <button type="submit" class="button button-primary" id="quiz-next" data-submit="Собрать бриф">Далее</button>
+            <button type="submit" class="button button-primary" id="quiz-next" data-submit="Подготовить заявку">Далее</button>
           </div>
         </form>
         <section class="quiz-result" id="quiz-result" hidden>
           <h2 tabindex="-1"></h2><p class="result-description"></p>
           <pre id="brief-preview" hidden></pre>
           <div class="actions">
+            <a href="https://t.me/Guru_Avito" id="send-telegram-brief" class="button button-primary" hidden>Открыть Telegram с заявкой</a>
             <button type="button" class="button button-primary" id="download-brief" hidden>Скачать бриф</button>
             <button type="button" class="button button-quiet" id="edit-brief" hidden>Изменить ответы</button>
             <a class="button button-quiet" href="/artgesheft/uslugi/">Вернуться к услугам</a>
@@ -91,7 +98,7 @@
     </a><p>Маркетинг, разработка и автоматизация</p></div>
       <nav class="footer-nav" aria-label="Навигация в подвале">
         <a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Бесплатный гайд</a>
-        <a href="/artgesheft/diagnostika/">Диагностика</a>
+        <a href="/artgesheft/diagnostika/">Диагностика</a><a class="" href="https://t.me/Guru_Avito">Telegram</a>
       </nav>
     </div>
     <div class="wrap footer-bottom">© ARTGesheft</div>

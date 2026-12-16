@@ -152,6 +152,60 @@ for (const button of phoneControls) {
   });
 }
 
+function enableGallery(container) {
+  const track = container.querySelector(".app-gallery-track");
+  const controls = container.querySelector(".app-gallery-controls");
+  const count = container.querySelector(".app-gallery-count");
+  const currentSlide = () => Math.round(track.scrollLeft / track.clientWidth);
+  const updateCount = () => {
+    const label = `${currentSlide() + 1} из ${track.children.length}`;
+    if (count.textContent !== label) count.textContent = label;
+  };
+  const showSlide = (index) => {
+    track.scrollTo({ left: index * track.clientWidth });
+    updateCount();
+  };
+  const step = (direction) => {
+    const total = track.children.length;
+    showSlide((currentSlide() + direction + total) % total);
+  };
+
+  controls.hidden = false;
+  controls.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-gallery-step]");
+    if (button) step(Number(button.dataset.galleryStep));
+  });
+  track.addEventListener("scroll", updateCount, { passive: true });
+  return { track, showSlide, step };
+}
+
+for (const gallery of document.querySelectorAll(".app-gallery")) {
+  const preview = enableGallery(gallery);
+  const dialog = gallery.querySelector(".app-gallery-dialog");
+  if (typeof dialog.showModal !== "function") continue;
+
+  const large = enableGallery(dialog);
+  preview.track.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!large.track.children.length) {
+      for (const slide of preview.track.children) {
+        const item = document.createElement("li");
+        item.append(slide.querySelector("img").cloneNode());
+        large.track.append(item);
+      }
+    }
+    dialog.showModal();
+    large.showSlide([...preview.track.children].indexOf(link.parentElement));
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    large.step(event.key === "ArrowLeft" ? -1 : 1);
+  });
+}
+
 const quiz = document.querySelector("#quiz");
 if (quiz) {
   const fields = [...quiz.querySelectorAll("[data-step]")];
@@ -160,11 +214,18 @@ if (quiz) {
   const error = quiz.querySelector(".quiz-error");
   const result = document.querySelector("#quiz-result");
   const download = document.querySelector("#download-brief");
+  const telegramBrief = document.querySelector("#send-telegram-brief");
   const edit = document.querySelector("#edit-brief");
   const preview = document.querySelector("#brief-preview");
   const endpoint = quiz.dataset.endpoint;
-  const goalOptions = quiz.querySelectorAll('input[name="goal"]');
-  const selectedGoal = [...goalOptions].find((input) => input.value === query.get("service"));
+  const goalOptions = [...quiz.querySelectorAll('input[name="goal"]')];
+  const contextLabel = document.querySelector("#quiz-context");
+  const contextQuestion = document.querySelector("#quiz-context-question");
+  const contextInput = quiz.elements.namedItem("context");
+  const contextAnswers = new Map();
+  let contextGoal;
+
+  const selectedGoal = goalOptions.find((input) => input.value === query.get("service"));
   if (selectedGoal) selectedGoal.checked = true;
 
   let step = 0;
@@ -176,6 +237,14 @@ if (quiz) {
       field.hidden = position !== step;
       field.disabled = position !== step;
     });
+    if (step === 1) {
+      const goal = goalOptions.find((input) => input.checked);
+      if (contextGoal) contextAnswers.set(contextGoal, contextInput.value);
+      contextGoal = goal?.value;
+      contextQuestion.textContent = goal?.dataset.question ?? "";
+      contextInput.value = contextAnswers.get(contextGoal) ?? "";
+      contextLabel.hidden = !contextGoal;
+    }
     back.hidden = step === 0;
     next.textContent = step === fields.length - 1 ? next.dataset.submit : "Далее";
     document.querySelector("#step-count").textContent = `Шаг ${step + 1} из ${fields.length}`;
@@ -190,14 +259,16 @@ if (quiz) {
   }
 
   function makePayload() {
-    const goal = [...goalOptions].find((input) => input.checked);
+    const goal = goalOptions.find((input) => input.checked);
+    const context = answer("context");
+    const problem = answer("problem");
     const source = Object.fromEntries(campaignKeys.filter((key) => query.has(key))
       .map((key) => [key, query.get(key).slice(0, 300)]));
 
     return {
       goal: goal.closest("label").innerText.trim(),
       business: answer("business"),
-      problem: answer("problem"),
+      problem: context ? `${problem}\n${goal.dataset.question} ${context}` : problem,
       tools: answer("tools"),
       website: answer("website"),
       name: answer("name"),
@@ -217,7 +288,8 @@ if (quiz) {
       : "Скачайте ответы, чтобы взять их на первую встречу.";
     if (!endpoint) {
       brief = [
-        "Бриф для диагностики бизнеса",
+        telegramBrief ? "Заявка на диагностику бизнеса — Артгешефт" : "Бриф для диагностики бизнеса",
+        payload.name && `Имя: ${payload.name}`,
         `Задача: ${payload.goal}`,
         `Бизнес: ${payload.business}`,
         `Что нужно решить: ${payload.problem}`,
@@ -227,6 +299,15 @@ if (quiz) {
       preview.textContent = brief;
       preview.hidden = false;
       download.hidden = false;
+      if (telegramBrief) {
+        const destination = new URL(telegramBrief.href);
+        destination.searchParams.set("text", brief);
+        telegramBrief.href = destination;
+        telegramBrief.hidden = false;
+        heading.textContent = "Заявка готова";
+        result.querySelector(".result-description").textContent =
+          "Откройте чат с готовым сообщением и нажмите «Отправить» в Telegram.";
+      }
       edit.hidden = false;
     }
     heading.focus();
