@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Металлический логотип Артгешефт на чёрном фоне">
   <link rel="canonical" href="https://gallahad30.github.io/artgesheft/guide/">
   <link rel="icon" type="image/jpeg" href="/artgesheft/assets/artgesheft-logo.jpeg">
-  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=4ee4334fb955">
-  <script src="/artgesheft/assets/site.js?v=8e264b914b8d" defer></script>
+  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=d7dabf969d76">
+  <script src="/artgesheft/assets/site.js?v=fce8f2113f01" defer></script>
 
 
 </head>
@@ -42,7 +42,15 @@
         <p class="lead">Пять проверок, чтобы самостоятельно найти слабые места между рекламой и продажей.</p>
         <div class="actions"><a class="button button-primary" href="#checklist">Открыть чек-лист</a><button class="button button-quiet" type="button" id="print-guide" hidden>Распечатать</button></div>
       </div>
-      <div class="guide-paper" aria-hidden="true"><div></div><div></div><div></div></div>
+      <div class="guide-test">
+        <h2>Проверьте источник заявки</h2>
+        <ol>
+          <li>Откройте свой сайт по ссылке с меткой <code>utm_source=guide_test</code>.</li>
+          <li>Заполните форму как клиент. Укажите «Тест» в имени, чтобы команда узнала проверку.</li>
+          <li>В CRM откройте карточку этой заявки и проверьте, записалось ли значение <code>guide_test</code> в поле источника или UTM.</li>
+        </ol>
+        <p>Если метки нет, начните с проверки, передаёт ли её форма сайта в CRM.</p>
+      </div>
     </section>
     <section class="wrap section service-content guide-body" id="checklist">
       <h2>Чек-лист</h2><ol class="guide-list"><li><h3>Проверьте путь от объявления до заявки</h3><p>Откройте объявление со смартфона. Сравните обещание в рекламе с первым экраном сайта. Пройдите до заявки и проверьте, легко ли найти ближайший шаг.</p></li><li><h3>Сделайте пробную заявку</h3><p>Заполните форму или напишите в мессенджер как клиент. Зафиксируйте, пришло ли обращение в CRM, кто его получил и сколько времени прошло до ответа.</p></li><li><h3>Проверьте источник в сделке</h3><p>Сделайте пробную заявку по ссылке с UTM-метками. Откройте карточку в CRM и проверьте, записались ли источник и кампания.</p></li><li><h3>Разберите обращения без продажи</h3><p>Возьмите последние 20 обращений. Для каждого отметьте этап, время ответа и причину отказа, если она известна. Найдите то, что повторяется чаще всего.</p></li><li><h3>Выберите одну проверку на неделю</h3><p>Сформулируйте, что меняете, и выберите один показатель. Например, проверьте, как единый сценарий ответа влияет на долю заявок, которые доходят до разговора.</p></li></ol>
@@ -50,8 +58,8 @@
 
     <section class="wrap section">
       <div class="callout">
-        <div><h2>Разберём результаты вместе</h2><p>Расскажите в квизе, где заметили проблему. Используем ваши ответы как вводные для диагностики.</p></div>
-        <a class="button button-white" href="/artgesheft/diagnostika/?service=guide">Пройти квиз</a>
+        <div><h2>Нашли, где теряются заявки?</h2><p>Расскажите, что обнаружили в чек-листе. На диагностике разберём этот этап и наметим, что проверить первым.</p></div>
+        <a class="button button-white" href="/artgesheft/diagnostika/?service=guide">Пройти бесплатную диагностику</a>
       </div>
     </section>
 

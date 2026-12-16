@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Металлический логотип Артгешефт на чёрном фоне">
   <link rel="canonical" href="https://gallahad30.github.io/artgesheft/uslugi/development/">
   <link rel="icon" type="image/jpeg" href="/artgesheft/assets/artgesheft-logo.jpeg">
-  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=4ee4334fb955">
-  <script src="/artgesheft/assets/site.js?v=8e264b914b8d" defer></script>
+  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=d7dabf969d76">
+  <script src="/artgesheft/assets/site.js?v=fce8f2113f01" defer></script>
 
 
 </head>
@@ -46,6 +46,7 @@
     <nav class="wrap service-jumps" aria-label="На этой странице">
       <a class="pill-link" href="#work">Что делаем</a>
       <a class="pill-link" href="#result">Что вы получите</a>
+      <a class="pill-link" href="#first-step">С чего можно начать</a>
       <a class="pill-link" href="#questions">Частые вопросы</a>
     </nav>
     <section class="wrap section service-content service-section" id="work" tabindex="-1">
@@ -55,6 +56,14 @@
       <h2>Что вы получите</h2>
       <ul class="service-list"><li>Готовый сайт, приложение или бот с проверенным сценарием заказа, записи или обращения.</li><li>Подключение к согласованным системам и проверка, что заказ или запись доходит до команды.</li></ul>
     </section>
+    <section class="wrap section service-content service-section" id="first-step" tabindex="-1">
+      <h2>С чего можно начать</h2>
+      <ul class="service-list">
+        <li><h3>Первая задача</h3><p>Спроектировать один сценарий записи или заказа.</p></li>
+        <li><h3>Что подготовить</h3><p>Опишите, кто пользуется сервисом, что хочет сделать и куда должна попасть запись или заказ.</p></li>
+        <li><h3>Что получите на первом этапе</h3><p>Прототип ключевого сценария и список необходимых интеграций. По ним можно согласовать, что войдёт в первую версию.</p></li>
+      </ul>
+    </section>
 
     <section class="wrap section service-section" id="our-apps" tabindex="-1">
       <div class="section-heading"><h2>Наши приложения</h2></div>
@@ -63,11 +72,14 @@
           <h3>Расту+</h3>
 
           <div class="app-gallery" role="group" aria-label="Скриншоты Расту+">
-            <ul class="app-gallery-track" tabindex="0" aria-label="Лента скриншотов"><li><a href="/artgesheft/assets/rastu-app-screen.webp"><img class="app-portfolio-screen" src="/artgesheft/assets/rastu-app-screen.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Экран «Ритм дня» со временем сна и кормлений"></a></li><li><a href="/artgesheft/assets/rastu-app-today.webp"><img class="app-portfolio-screen" src="/artgesheft/assets/rastu-app-today.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Главный экран с возрастом ребёнка и записями за день"></a></li><li><a href="/artgesheft/assets/rastu-app-book.webp"><img class="app-portfolio-screen" src="/artgesheft/assets/rastu-app-book.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Экран «Книга» с фотографиями и первыми событиями ребёнка"></a></li></ul>
+            <ul class="app-gallery-track" tabindex="0" aria-label="Лента скриншотов"><li data-caption="Ритм дня"><a href="/artgesheft/assets/rastu-app-screen.webp" aria-label="Увеличить: Экран «Ритм дня» со временем сна и кормлений"><span class="app-gallery-zoom" aria-hidden="true"></span><img class="app-portfolio-screen" src="/artgesheft/assets/rastu-app-screen.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Экран «Ритм дня» со временем сна и кормлений"></a></li><li data-caption="Главный экран"><a href="/artgesheft/assets/rastu-app-today.webp" aria-label="Увеличить: Главный экран с возрастом ребёнка и записями за день"><span class="app-gallery-zoom" aria-hidden="true"></span><img class="app-portfolio-screen" src="/artgesheft/assets/rastu-app-today.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Главный экран с возрастом ребёнка и записями за день"></a></li><li data-caption="Книга воспоминаний"><a href="/artgesheft/assets/rastu-app-book.webp" aria-label="Увеличить: Экран «Книга» с фотографиями и первыми событиями ребёнка"><span class="app-gallery-zoom" aria-hidden="true"></span><img class="app-portfolio-screen" src="/artgesheft/assets/rastu-app-book.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Экран «Книга» с фотографиями и первыми событиями ребёнка"></a></li></ul>
 
             <div class="app-gallery-controls" hidden>
               <button class="button button-quiet" type="button" data-gallery-step="-1" aria-label="Предыдущий скриншот">←</button>
-              <span class="app-gallery-count" aria-live="polite">1 из 3</span>
+              <div class="app-gallery-status" aria-live="polite" aria-atomic="true">
+                <span class="app-gallery-caption">Ритм дня</span>
+                <span class="app-gallery-count">1 из 3</span>
+              </div>
               <button class="button button-quiet" type="button" data-gallery-step="1" aria-label="Следующий скриншот">→</button>
             </div>
             <dialog class="app-gallery-dialog" aria-label="Крупный просмотр скриншотов Расту+">
@@ -76,7 +88,10 @@
 
             <div class="app-gallery-controls" hidden>
               <button class="button button-quiet" type="button" data-gallery-step="-1" aria-label="Предыдущий скриншот">←</button>
-              <span class="app-gallery-count" aria-live="polite">1 из 3</span>
+              <div class="app-gallery-status" aria-live="polite" aria-atomic="true">
+                <span class="app-gallery-caption">Ритм дня</span>
+                <span class="app-gallery-count">1 из 3</span>
+              </div>
               <button class="button button-quiet" type="button" data-gallery-step="1" aria-label="Следующий скриншот">→</button>
             </div>
             </dialog>
@@ -91,11 +106,14 @@
           <h3>Кстати, Тренд!</h3>
 
           <div class="app-gallery" role="group" aria-label="Скриншоты Кстати, Тренд!">
-            <ul class="app-gallery-track" tabindex="0" aria-label="Лента скриншотов"><li><a href="/artgesheft/assets/trend-app-screen.webp"><img class="app-portfolio-screen" src="/artgesheft/assets/trend-app-screen.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Карточка образа со списком вещей и общей стоимостью"></a></li><li><a href="/artgesheft/assets/trend-app-feed.webp"><img class="app-portfolio-screen" src="/artgesheft/assets/trend-app-feed.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Лента новинок и скидок с карточками одежды"></a></li><li><a href="/artgesheft/assets/trend-app-catalog.webp"><img class="app-portfolio-screen" src="/artgesheft/assets/trend-app-catalog.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Карточка свитшота с ценой, выбором размера и переходом в магазин"></a></li></ul>
+            <ul class="app-gallery-track" tabindex="0" aria-label="Лента скриншотов"><li data-caption="Готовый образ"><a href="/artgesheft/assets/trend-app-screen.webp" aria-label="Увеличить: Карточка образа со списком вещей и общей стоимостью"><span class="app-gallery-zoom" aria-hidden="true"></span><img class="app-portfolio-screen" src="/artgesheft/assets/trend-app-screen.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Карточка образа со списком вещей и общей стоимостью"></a></li><li data-caption="Лента новинок"><a href="/artgesheft/assets/trend-app-feed.webp" aria-label="Увеличить: Лента новинок и скидок с карточками одежды"><span class="app-gallery-zoom" aria-hidden="true"></span><img class="app-portfolio-screen" src="/artgesheft/assets/trend-app-feed.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Лента новинок и скидок с карточками одежды"></a></li><li data-caption="Карточка товара"><a href="/artgesheft/assets/trend-app-catalog.webp" aria-label="Увеличить: Карточка свитшота с ценой, выбором размера и переходом в магазин"><span class="app-gallery-zoom" aria-hidden="true"></span><img class="app-portfolio-screen" src="/artgesheft/assets/trend-app-catalog.webp" width="460" height="1000" loading="lazy" decoding="async" alt="Карточка свитшота с ценой, выбором размера и переходом в магазин"></a></li></ul>
 
             <div class="app-gallery-controls" hidden>
               <button class="button button-quiet" type="button" data-gallery-step="-1" aria-label="Предыдущий скриншот">←</button>
-              <span class="app-gallery-count" aria-live="polite">1 из 3</span>
+              <div class="app-gallery-status" aria-live="polite" aria-atomic="true">
+                <span class="app-gallery-caption">Готовый образ</span>
+                <span class="app-gallery-count">1 из 3</span>
+              </div>
               <button class="button button-quiet" type="button" data-gallery-step="1" aria-label="Следующий скриншот">→</button>
             </div>
             <dialog class="app-gallery-dialog" aria-label="Крупный просмотр скриншотов Кстати, Тренд!">
@@ -104,7 +122,10 @@
 
             <div class="app-gallery-controls" hidden>
               <button class="button button-quiet" type="button" data-gallery-step="-1" aria-label="Предыдущий скриншот">←</button>
-              <span class="app-gallery-count" aria-live="polite">1 из 3</span>
+              <div class="app-gallery-status" aria-live="polite" aria-atomic="true">
+                <span class="app-gallery-caption">Готовый образ</span>
+                <span class="app-gallery-count">1 из 3</span>
+              </div>
               <button class="button button-quiet" type="button" data-gallery-step="1" aria-label="Следующий скриншот">→</button>
             </div>
             </dialog>
@@ -114,6 +135,9 @@
             <a class="button button-quiet" href="https://apps.apple.com/ru/app/id6829034742">Кстати, Тренд! в App Store</a>
           </div>
         </article>
+      </div>
+      <div class="actions app-portfolio-action">
+        <a class="button button-primary" href="/artgesheft/diagnostika/?service=development">Обсудить своё приложение</a>
       </div>
     </section>
     <section class="wrap section"><div class="related">
@@ -127,7 +151,7 @@
 
     <section class="wrap section">
       <div class="callout">
-        <div><h2>С чего начать</h2><p>Опишите, кто будет пользоваться продуктом, какое действие он должен упростить и с чем его нужно интегрировать.</p></div>
+        <div><h2>Обсудим вашу задачу</h2><p>Коротко опишите, что хотите изменить и как это устроено сейчас.</p></div>
         <div class="actions"><a class="button button-white" href="/artgesheft/diagnostika/?service=development">Обсудить разработку</a><a class="button callout-contact" href="https://t.me/Guru_Avito">Написать в Telegram</a></div>
       </div>
     </section>

@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Металлический логотип Артгешефт на чёрном фоне">
   <link rel="canonical" href="https://gallahad30.github.io/artgesheft/abonementy/">
   <link rel="icon" type="image/jpeg" href="/artgesheft/assets/artgesheft-logo.jpeg">
-  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=4ee4334fb955">
-  <script src="/artgesheft/assets/site.js?v=8e264b914b8d" defer></script>
+  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=d7dabf969d76">
+  <script src="/artgesheft/assets/site.js?v=fce8f2113f01" defer></script>
 
 
 </head>
@@ -40,7 +40,10 @@
     <section class="wrap inner-hero product-hero">
       <div><h1>Приложение для бизнеса с абонементами</h1>
         <p class="lead">Клиенты сами записываются на занятия, видят остаток абонемента и получают напоминания. Приложение работает под вашим брендом и подключается к вашей CRM.</p>
-        <a class="button button-primary" href="/artgesheft/diagnostika/?service=abonementy">Обсудить пилот</a>
+        <div class="actions">
+          <a class="button button-primary" href="/artgesheft/diagnostika/?service=abonementy">Обсудить пилот</a>
+          <a class="button button-quiet" href="#app-costs">Запуск и расходы</a>
+        </div>
       </div>
 
     <div class="phone-set" id="demo">
@@ -68,6 +71,14 @@
     </div>
 
     </section>
+    <section class="wrap section" id="pilot-plan">
+      <div class="section-heading"><h2>Что проверим на пилоте</h2><p>Начинаем с одного филиала и согласуем, по каким показателям оценим результат.</p></div>
+      <div class="app-panels">
+        <article><h3>Что проверяем в CRM</h3><p>Можно ли получать расписание и остатки занятий, создавать и отменять записи. Отдельно проверяем, возвращается ли занятие в абонемент при отмене по правилам филиала.</p></article>
+        <article><h3>Что нужно от команды</h3><p>Название CRM, пример абонемента, правила записи и отмены. Для пилота нужны ответственный сотрудник и доступ к тестовым данным выбранного филиала.</p></article>
+        <article><h3>Что можно оценить</h3><p>Долю записей через приложение и сколько участников разрешили уведомления. Сравним число ручных напоминаний до и во время пилота.</p></article>
+      </div>
+    </section>
     <section class="wrap section service-content">
       <h2>Меньше ручной работы после продажи абонемента</h2>
       <p class="lead">После оплаты администратору ещё нужно напоминать о визитах, предупреждать о переносах и отвечать на вопросы об остатке занятий. Эти задачи можно перенести в приложение, чтобы команда подключалась там, где нужен человек.</p>
@@ -82,7 +93,7 @@
       <div class="app-panels">
         <article><h3>Роли и филиалы</h3><p>Владелец назначает права и может отправлять по всей сети. Управляющий работает со своими филиалами. Редактор готовит черновики.</p></article>
         <article><h3>Выбор получателей</h3><p>Можно выбрать филиал или город, статус абонемента и давность визита. Перед отправкой доступен предпросмотр и тестовый пуш.</p></article>
-        <article><h3>Бюджет уведомлений</h3><p>У APNs и FCM нет тарифа за каждый пуш. В бюджет входят внедрение, сервер, сопровождение и аккаунты магазинов. Пуши получают клиенты, которые установили приложение и разрешили уведомления.</p></article>
+        <article><h3>Бюджет уведомлений</h3><p>В Apple APNs и Firebase FCM нет тарифа за каждый пуш. Уведомления получают клиенты, которые установили приложение и разрешили их.</p></article>
       </div>
     </section>
     <section class="wrap section service-content"><h2>Для кого</h2><ul class="audiences"><li><strong>Йога, пилатес и фитнес</strong><span>Заполнить свободное место в группе.</span></li><li><strong>Школы танцев</strong><span>Предупредить о замене преподавателя.</span></li><li><strong>Теннис и падел</strong><span>Напомнить о бронировании корта.</span></li><li><strong>Клубы единоборств</strong><span>Сообщить о смене зала.</span></li><li><strong>Детские центры и школы языков</strong><span>Предупредить о переносе урока.</span></li><li><strong>Массажные студии с курсами</strong><span>Предложить записаться на следующий сеанс.</span></li></ul></section>
@@ -93,13 +104,34 @@
       </div>
     </section>
     <section class="wrap section">
-      <div class="section-heading"><h2>Как запускаем</h2><p>Начинаем с одного филиала. Измеряем долю записей через приложение, согласия на пуши и число ручных напоминаний.</p></div>
+      <div class="section-heading"><h2>Как запускаем</h2><p>От проверки CRM до публикации приложения.</p></div>
       <ol class="steps four">
         <li><h3>Проверка CRM</h3><p>Проверяем доступ к расписанию, абонементам, записи и отмене.</p></li>
         <li><h3>Разработка</h3><p>Оформляем приложение под бренд, подключаем CRM и настраиваем уведомления.</p></li>
         <li><h3>Пилот</h3><p>Проверяем вход, запись, отмену и пуши на iPhone и Android.</p></li>
         <li><h3>Выпуск</h3><p>Готовим публикацию в App Store, Google Play и RuStore и сопровождаем запуск.</p></li>
       </ol>
+    </section>
+    <section class="wrap section service-section" id="app-costs" tabindex="-1">
+      <div class="section-heading"><h2>Запуск и расходы после публикации</h2><p>Оцениваем внедрение и дальнейшую работу приложения отдельно. Смету готовим после проверки CRM и выбора сценариев.</p></div>
+      <div class="app-panels app-costs">
+        <article>
+          <h3>Что входит в запуск</h3>
+          <ul class="service-list">
+            <li>Дизайн под ваш бренд и разработка приложения.</li>
+            <li>Интеграция расписания, абонементов и записей с CRM. Настройка уведомлений и прав команды.</li>
+            <li>Тесты на iPhone и Android, пилот в одном филиале и подготовка к публикации в согласованных магазинах.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Расходы после публикации</h3>
+          <ul class="service-list">
+            <li><strong>Сервер.</strong> Размещение и работа серверной части приложения.</li>
+            <li><strong>Сопровождение.</strong> Обновления, исправления и поддержка интеграции в согласованном объёме.</li>
+            <li><strong>Аккаунты разработчика.</strong> Платежи за регистрацию и продление, если они предусмотрены выбранными магазинами.</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <section class="wrap section">

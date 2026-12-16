@@ -156,14 +156,19 @@ function enableGallery(container) {
   const track = container.querySelector(".app-gallery-track");
   const controls = container.querySelector(".app-gallery-controls");
   const count = container.querySelector(".app-gallery-count");
+  const caption = container.querySelector(".app-gallery-caption");
   const currentSlide = () => Math.round(track.scrollLeft / track.clientWidth);
-  const updateCount = () => {
-    const label = `${currentSlide() + 1} из ${track.children.length}`;
+  const updateStatus = () => {
+    const index = currentSlide();
+    const slide = track.children[index];
+    if (!slide) return;
+    const label = `${index + 1} из ${track.children.length}`;
     if (count.textContent !== label) count.textContent = label;
+    if (caption.textContent !== slide.dataset.caption) caption.textContent = slide.dataset.caption;
   };
   const showSlide = (index) => {
     track.scrollTo({ left: index * track.clientWidth });
-    updateCount();
+    updateStatus();
   };
   const step = (direction) => {
     const total = track.children.length;
@@ -175,7 +180,7 @@ function enableGallery(container) {
     const button = event.target.closest("[data-gallery-step]");
     if (button) step(Number(button.dataset.galleryStep));
   });
-  track.addEventListener("scroll", updateCount, { passive: true });
+  track.addEventListener("scroll", updateStatus, { passive: true });
   return { track, showSlide, step };
 }
 
@@ -191,13 +196,28 @@ for (const gallery of document.querySelectorAll(".app-gallery")) {
     event.preventDefault();
     if (!large.track.children.length) {
       for (const slide of preview.track.children) {
-        const item = document.createElement("li");
+        const item = slide.cloneNode(false);
         item.append(slide.querySelector("img").cloneNode());
         large.track.append(item);
       }
     }
     dialog.showModal();
     large.showSlide([...preview.track.children].indexOf(link.parentElement));
+  });
+  function hitBackdrop(event) {
+    if (event.target !== dialog) return false;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    return event.clientX < left || event.clientX >= right
+      || event.clientY < top || event.clientY >= bottom;
+  }
+
+  let pressedBackdrop = false;
+  dialog.addEventListener("pointerdown", (event) => {
+    pressedBackdrop = hitBackdrop(event);
+  });
+  dialog.addEventListener("click", (event) => {
+    if (pressedBackdrop && hitBackdrop(event)) dialog.close();
+    pressedBackdrop = false;
   });
   dialog.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -230,6 +250,20 @@ if (quiz) {
 
   let step = 0;
   let brief = "";
+  const localQuizEvents = new Set();
+
+  function recordLocalQuizEvent(event) {
+    if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || localQuizEvents.has(event)) return;
+    localQuizEvents.add(event);
+    try {
+      const key = "artgesheft-quiz-funnel";
+      const counts = JSON.parse(localStorage.getItem(key)) ?? {};
+      counts[event] = (counts[event] ?? 0) + 1;
+      localStorage.setItem(key, JSON.stringify(counts));
+    } catch {
+      // The quiz also works when the browser blocks local storage.
+    }
+  }
 
   function showStep(index, focus = true) {
     step = index;
@@ -238,6 +272,7 @@ if (quiz) {
       field.disabled = position !== step;
     });
     if (step === 1) {
+      recordLocalQuizEvent("step_two");
       const goal = goalOptions.find((input) => input.checked);
       if (contextGoal) contextAnswers.set(contextGoal, contextInput.value);
       contextGoal = goal?.value;
@@ -279,6 +314,7 @@ if (quiz) {
   }
 
   function showResult(payload) {
+    recordLocalQuizEvent("brief_ready");
     quiz.hidden = true;
     result.hidden = false;
     const heading = result.querySelector("h2");
@@ -313,6 +349,7 @@ if (quiz) {
     heading.focus();
   }
 
+  telegramBrief?.addEventListener("click", () => recordLocalQuizEvent("telegram_open"));
   back.addEventListener("click", () => showStep(step - 1));
   edit.addEventListener("click", () => {
     result.hidden = true;
@@ -381,5 +418,6 @@ if (quiz) {
 
   quiz.hidden = false;
   showStep(0, false);
+  recordLocalQuizEvent("quiz_open");
 
 }
