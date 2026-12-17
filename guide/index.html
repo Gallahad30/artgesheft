@@ -17,10 +17,10 @@
   <meta property="og:image:alt" content="Металлический логотип Артгешефт на чёрном фоне">
   <link rel="canonical" href="https://gallahad30.github.io/artgesheft/guide/">
   <link rel="icon" type="image/jpeg" href="/artgesheft/assets/artgesheft-logo.jpeg">
-  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=d7dabf969d76">
-  <script src="/artgesheft/assets/site.js?v=fce8f2113f01" defer></script>
-
-
+  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=f31d5b76c0e1">
+  <script src="/artgesheft/assets/site.js?v=2d2d2dc71291" defer></script>
+  
+  
 </head>
 <body>
   <a href="#main" class="skip">Перейти к содержанию</a>
@@ -31,7 +31,7 @@
         <span class="brand-wordmark" aria-hidden="true"></span>
     </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Меню <span aria-hidden="true"></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/" aria-current="page">Гайд</a><a href="https://t.me/Guru_Avito" aria-label="Написать в Telegram">Telegram</a></nav>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/" aria-current="page">Гайд</a><a href="/artgesheft/blog/">Блог</a><a href="https://t.me/Guru_Avito" aria-label="Написать в Telegram">Telegram</a></nav>
       <a class="button header-action" href="/artgesheft/diagnostika/">Бесплатная диагностика</a>
     </div>
   </header>
@@ -39,13 +39,13 @@
     <div class="wrap"><nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/artgesheft/">Главная</a></li><li aria-current="page">Бесплатный гайд</li></ol></nav></div>
     <section class="wrap inner-hero guide-hero">
       <div><p class="kicker">Бесплатный гайд</p><h1>Где теряются заявки</h1>
-        <p class="lead">Пять проверок, чтобы самостоятельно найти слабые места между рекламой и продажей.</p>
+        <p class="lead">Проверьте, что видит человек после клика, приходит ли обращение в CRM и что происходит с ним дальше. Начните с одной тестовой заявки.</p>
         <div class="actions"><a class="button button-primary" href="#checklist">Открыть чек-лист</a><button class="button button-quiet" type="button" id="print-guide" hidden>Распечатать</button></div>
       </div>
       <div class="guide-test">
         <h2>Проверьте источник заявки</h2>
         <ol>
-          <li>Откройте свой сайт по ссылке с меткой <code>utm_source=guide_test</code>.</li>
+          <li>Добавьте к адресу сайта <code>?utm_source=guide_test</code>. Если в адресе уже есть знак <code>?</code>, добавьте <code>&amp;utm_source=guide_test</code>.</li>
           <li>Заполните форму как клиент. Укажите «Тест» в имени, чтобы команда узнала проверку.</li>
           <li>В CRM откройте карточку этой заявки и проверьте, записалось ли значение <code>guide_test</code> в поле источника или UTM.</li>
         </ol>
@@ -55,14 +55,22 @@
     <section class="wrap section service-content guide-body" id="checklist">
       <h2>Чек-лист</h2><ol class="guide-list"><li><h3>Проверьте путь от объявления до заявки</h3><p>Откройте объявление со смартфона. Сравните обещание в рекламе с первым экраном сайта. Пройдите до заявки и проверьте, легко ли найти ближайший шаг.</p></li><li><h3>Сделайте пробную заявку</h3><p>Заполните форму или напишите в мессенджер как клиент. Зафиксируйте, пришло ли обращение в CRM, кто его получил и сколько времени прошло до ответа.</p></li><li><h3>Проверьте источник в сделке</h3><p>Сделайте пробную заявку по ссылке с UTM-метками. Откройте карточку в CRM и проверьте, записались ли источник и кампания.</p></li><li><h3>Разберите обращения без продажи</h3><p>Возьмите последние 20 обращений. Для каждого отметьте этап, время ответа и причину отказа, если она известна. Найдите то, что повторяется чаще всего.</p></li><li><h3>Выберите одну проверку на неделю</h3><p>Сформулируйте, что меняете, и выберите один показатель. Например, проверьте, как единый сценарий ответа влияет на долю заявок, которые доходят до разговора.</p></li></ol>
     </section>
-
+    <section class="wrap section service-content guide-next">
+      <h2>Что делать после проверки</h2>
+      <ul class="service-list">
+        <li><h3>Заявка или её источник не дошли до CRM</h3><p>Начните с формы и передачи данных. <a class="" href="/artgesheft/uslugi/automation/">Как подключаем заявки к CRM</a></p></li>
+        <li><h3>Обращения есть, но часто спрашивают не вашу услугу</h3><p>Сверьте объявление с тем, что человек видит после клика. <a class="" href="/artgesheft/uslugi/traffic/">Что проверяем в рекламе</a></p></li>
+        <li><h3>Подходящие заявки редко доходят до оплаты</h3><p>Посмотрите, что происходит после ответа менеджера. <a class="" href="/artgesheft/uslugi/marketing/#example">Пример разбора переписки</a></p></li>
+      </ul>
+    </section>
+    
     <section class="wrap section">
       <div class="callout">
         <div><h2>Нашли, где теряются заявки?</h2><p>Расскажите, что обнаружили в чек-листе. На диагностике разберём этот этап и наметим, что проверить первым.</p></div>
         <a class="button button-white" href="/artgesheft/diagnostika/?service=guide">Пройти бесплатную диагностику</a>
       </div>
     </section>
-
+    
     </main>
   <footer class="site-footer">
     <div class="wrap footer-main">
@@ -71,7 +79,7 @@
         <span class="brand-wordmark" aria-hidden="true"></span>
     </a><p>Маркетинг, разработка и автоматизация</p></div>
       <nav class="footer-nav" aria-label="Навигация в подвале">
-        <a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Бесплатный гайд</a>
+        <a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Бесплатный гайд</a><a class="" href="/artgesheft/blog/">Блог</a>
         <a href="/artgesheft/diagnostika/">Диагностика</a><a class="" href="https://t.me/Guru_Avito">Telegram</a>
       </nav>
     </div>

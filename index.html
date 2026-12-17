@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Металлический логотип Артгешефт на чёрном фоне">
   <link rel="canonical" href="https://gallahad30.github.io/artgesheft/">
   <link rel="icon" type="image/jpeg" href="/artgesheft/assets/artgesheft-logo.jpeg">
-  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=d7dabf969d76">
-  <script src="/artgesheft/assets/site.js?v=fce8f2113f01" defer></script>
+  <link rel="stylesheet" href="/artgesheft/assets/style.css?v=f31d5b76c0e1">
+  <script src="/artgesheft/assets/site.js?v=2d2d2dc71291" defer></script>
   <link rel="preload" as="image" href="/artgesheft/assets/hero-graphite.webp" media="(min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)">
   <link rel="preload" as="image" href="/artgesheft/assets/brushed-grain.webp" media="(min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)">
   <script src="/artgesheft/assets/stage-web.js?v=93282825f38e" defer></script>
@@ -32,7 +32,7 @@
         <span class="brand-wordmark" aria-hidden="true"></span>
     </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Меню <span aria-hidden="true"></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Гайд</a><a href="https://t.me/Guru_Avito" aria-label="Написать в Telegram">Telegram</a></nav>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Гайд</a><a href="/artgesheft/blog/">Блог</a><a href="https://t.me/Guru_Avito" aria-label="Написать в Telegram">Telegram</a></nav>
       <a class="button header-action" href="/artgesheft/diagnostika/">Бесплатная диагностика</a>
     </div>
   </header>
@@ -98,29 +98,83 @@
             <span class="brand-wordmark stage-wordmark"></span>
           </div>
           <div class="stage-offer">
-            <p>Помогаем привлекать клиентов, доводить заявки до продаж и автоматизировать рутину.</p>
+            <p>Маркетинг и разработка для бизнеса. Возьмём продвижение целиком или поможем с отдельной задачей.</p>
             <div class="stage-offer-actions">
-              <a class="button button-white stage-diagnostic" href="/artgesheft/diagnostika/">Пройти бесплатную диагностику</a>
-              <a class="button stage-catalog" href="/artgesheft/uslugi/">Все услуги</a>
+              <a href="#choose-task" class="button button-white">Выбрать задачу</a>
+              <a class="button stage-help" href="/artgesheft/diagnostika/?service=unknown">Не знаю, с чего начать</a>
+              <a href="#home-blog" class="stage-blog-link">Читать блог</a>
             </div>
           </div>
         </div>
         <a class="stage-down" href="#how-we-work">Как мы работаем</a>
       </section>
-      <nav class="stage-services" aria-label="Все направления ARTGesheft"><ul class="stage-service-panel stage-service-left"><li><a href="/artgesheft/uslugi/marketing/"><strong>Комплексный маркетинг</strong><span class="stage-service-items">Покажем, какая реклама приносит продажи.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/traffic/"><strong>Трафик и реклама</strong><span class="stage-service-items">Приводим заявки из Яндекса, Авито и соцсетей.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/automation/"><strong>CRM и автоматизация</strong><span class="stage-service-items">Связываем CRM с 1С и сокращаем ручную работу.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li></ul><ul class="stage-service-panel stage-service-right"><li><a href="/artgesheft/uslugi/development/"><strong>Сайты, приложения и боты</strong><span class="stage-service-items">Упрощаем заказ и запись онлайн.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/social/"><strong>Соцсети и контент</strong><span class="stage-service-items">Ведём каналы в Telegram и MAX, готовим посты и видео.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li><li><a href="/artgesheft/abonementy/"><strong>Приложение для абонементов</strong><span class="stage-service-items">Клиенты сами записываются и видят остаток занятий.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li></ul></nav>
+      <nav class="stage-services" aria-label="Все направления ARTGesheft"><ul class="stage-service-panel stage-service-left"><li><a href="/artgesheft/uslugi/marketing/"><strong>Комплексный маркетинг</strong><span class="stage-service-items">Если нужна одна команда на рекламу, сайт и CRM.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/traffic/"><strong>Трафик и реклама</strong><span class="stage-service-items">Если нужно больше заявок из Яндекса, VK или Авито.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/automation/"><strong>CRM и автоматизация</strong><span class="stage-service-items">Если заявки теряются или их переносят вручную.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li></ul><ul class="stage-service-panel stage-service-right"><li><a href="/artgesheft/uslugi/development/"><strong>Сайты, приложения и боты</strong><span class="stage-service-items">Если клиентам нужен заказ или запись онлайн.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/social/"><strong>Соцсети и контент</strong><span class="stage-service-items">Если нужен план постов и коротких видео.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li><li><a href="/artgesheft/abonementy/"><strong>Приложение для абонементов</strong><span class="stage-service-items">Если клиенты хотят сами записываться и видеть остаток.</span><span class="stage-service-arrow" aria-hidden="true">→</span></a></li></ul></nav>
     </div>
+    <section class="wrap section service-section" id="choose-task" tabindex="-1">
+      <div class="section-heading">
+        <h2>С какой задачей вы пришли?</h2>
+        <p>На странице каждой услуги есть состав работ и первый шаг. Если пока трудно выбрать, <a class="" href="/artgesheft/diagnostika/?service=unknown">начните с бесплатной диагностики</a>.</p>
+      </div>
+      <ul class="home-task-grid"><li><a href="/artgesheft/uslugi/marketing/"><h3>Нужна одна команда на всё продвижение</h3><p>Реклама, сайт, CRM и отчёт по обращениям в одном проекте.</p><span aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/traffic/"><h3>Нужно больше заявок</h3><p>Поможем выбрать канал или проверим действующие кампании.</p><span aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/avito/"><h3>Нужен авитолог</h3><p>Запуск с нуля, разбор профиля и пять кейсов Никиты.</p><span aria-hidden="true">→</span></a></li><li><a href="/artgesheft/guide/"><h3>Заявки есть, а продаж мало</h3><p>Сделайте пробную заявку и проверьте, доходит ли она до CRM с источником.</p><span aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/automation/"><h3>Заявки теряются в чатах и таблицах</h3><p>Настроим передачу в CRM и проверим, кто получает обращение.</p><span aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/development/"><h3>Нужен сайт, бот или приложение</h3><p>Подберём формат под действие клиента и покажем свои проекты.</p><span aria-hidden="true">→</span></a></li><li><a href="/artgesheft/uslugi/social/"><h3>Не знаю, о чём писать и снимать</h3><p>Соберём рубрики, план постов и сценарии коротких видео.</p><span aria-hidden="true">→</span></a></li><li><a href="/artgesheft/abonementy/"><h3>Клиенты с абонементом записываются через администратора</h3><p>Покажем, как перевести запись, остатки и напоминания в приложение.</p><span aria-hidden="true">→</span></a></li></ul>
+    </section>
+    <section class="wrap section service-section" id="home-blog" tabindex="-1" aria-labelledby="home-blog-title">
+      <div class="section-heading">
+        <h2 id="home-blog-title">Блог Артгешефта</h2>
+        <a class="button button-quiet blog-all-link" href="/artgesheft/blog/">Все статьи</a>
+      </div>
+      <div class="service-grid blog-grid">
+      <a class="service-card" href="/artgesheft/blog/pochemu-zayavki-ne-dohodyat-do-prodazh/">
+        <div><h3>Почему заявки не доходят до продаж</h3><p>Как найти потери от заявки до оплаты: проверьте передачу в CRM, качество обращений, ответ менеджера и следующий шаг после предложения.</p></div>
+        <span class="card-link"><span>Читать статью</span><span aria-hidden="true">→</span></span>
+      </a>
+      <a class="service-card" href="/artgesheft/blog/kak-zapustit-target-vk/">
+        <div><h3>Как запустить таргет ВКонтакте с нуля</h3><p>Пошаговый запуск рекламы ВКонтакте через VK Рекламу. Как выбрать цель и аудиторию, подготовить объявления и оценить первые заявки.</p></div>
+        <span class="card-link"><span>Читать статью</span><span aria-hidden="true">→</span></span>
+      </a>
+      <a class="service-card" href="/artgesheft/blog/kak-pridumat-korotkie-video-dlya-biznesa/">
+        <div><h3>Как придумать короткие видео для бизнеса</h3><p>Как найти темы для коротких видео в вопросах клиентов, собрать сценарий и снять первую серию. Готовые примеры для услуг и товаров.</p></div>
+        <span class="card-link"><span>Читать статью</span><span aria-hidden="true">→</span></span>
+      </a></div>
+    </section>
+    
+    <section class="team-section" id="team" aria-labelledby="team-heading">
+      <div class="wrap">
+        <h2 id="team-heading">Команда Артгешефта</h2>
+        <ul class="team-grid" role="list">
+          <li class="team-member">
+            <div class="team-portrait"><img src="/artgesheft/assets/team-artem-novikov.jpeg" width="961" height="1280" loading="lazy" decoding="async" alt=""></div>
+            <h3>Артём Новиков</h3>
+            <p>IT-разработчик</p>
+          </li>
+          <li class="team-member">
+            <div class="team-portrait"><img src="/artgesheft/assets/team-nikita-novikov.jpeg" width="961" height="1280" loading="lazy" decoding="async" alt=""></div>
+            <h3>Никита Новиков</h3>
+            <p>Авитолог</p>
+          </li>
+          <li class="team-member">
+            <div class="team-portrait"><span class="team-initials" aria-hidden="true">СО</span></div>
+            <h3>Сергей Ордин</h3>
+            <p>Генеральный директор (CEO)</p>
+          </li>
+          <li class="team-member">
+            <div class="team-portrait"><span class="team-initials" aria-hidden="true">ЕЛ</span></div>
+            <h3>Евгений Лямов</h3>
+            <p>Директор по продукту (CPO)</p>
+          </li></ul>
+      </div>
+    </section>
     <section class="wrap hero" id="overview">
       <div class="hero-copy">
         <p class="kicker">Маркетинг и цифровые решения</p>
-        <h1>Маркетинг от тех, кто сам ведёт бизнес</h1>
-        <p class="lead">Помогаем привлекать клиентов и доводить заявки до продаж. Прежде чем увеличивать бюджет, смотрим, что стало с обращениями, за которые вы уже заплатили.</p>
+        <h1>Комплексный маркетинг для бизнеса</h1>
+        <p class="lead">Артгешефт — команда маркетинга и разработки. Можно поручить нам продвижение целиком или начать с одной задачи. В действующей рекламе сначала смотрим, что стало с обращениями, за которые вы уже заплатили.</p>
         <div class="hero-example">
-          <p><strong>Допустим, в «Буль-Буле» освободились утренние занятия.</strong> Сначала найдём в CRM родителей, которые уже просили записать ребёнка на утро, и предложим им эти места.</p>
-          <p>Сначала проверяем, можно ли вернуть в работу уже полученные заявки. По результату решаем, нужен ли новый трафик.</p>
+          <p><strong>Допустим, в студии освободились утренние занятия.</strong> Сначала найдём в CRM клиентов, которые спрашивали про утреннее расписание, и предложим им эти места.</p>
+          <p>Если часть мест удастся заполнить так, станет понятнее, сколько новых заявок ещё нужно и стоит ли запускать рекламу.</p>
         </div>
         <div class="actions">
           <a class="button button-primary" href="/artgesheft/diagnostika/">Пройти бесплатную диагностику</a>
-          <a class="button button-quiet" href="/artgesheft/uslugi/">Все услуги</a>
+          <a class="button button-quiet" href="/artgesheft/uslugi/marketing/">Как устроен комплексный маркетинг</a>
           <a class="button button-quiet" href="https://t.me/Guru_Avito">Написать в Telegram</a>
         </div>
       </div>
@@ -141,7 +195,7 @@
       <div class="service-grid">
         <a class="service-card card-marketing" href="/artgesheft/uslugi/marketing/">
           <span class="service-icon icon-marketing" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div><h3>Комплексный маркетинг</h3><p>Связываем рекламу, заявки и продажи, чтобы видеть вклад каждого канала.</p></div>
+          <div><h3>Комплексный маркетинг</h3><p>Одна команда ведёт рекламу, дорабатывает сайт и связывает заявки с продажами в CRM.</p></div>
           <span class="card-link"><span>Подробнее</span><span aria-hidden="true">→</span></span>
         </a>
         <a class="service-card card-traffic" href="/artgesheft/uslugi/traffic/">
@@ -166,34 +220,24 @@
         </a>
         <a class="service-card card-app" href="/artgesheft/abonementy/">
           <span class="service-icon icon-app" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div><h3>Приложение для бизнеса с абонементами</h3><p>Запись, остаток занятий и пуши в приложении под вашим брендом.</p></div>
+          <div><h3>Приложение для бизнеса с абонементами</h3><p>Клиенты сами записываются, видят остаток занятий и получают напоминания.</p></div>
           <span class="card-link"><span>Смотреть решение</span><span aria-hidden="true">→</span></span>
         </a></div>
     </section>
-    <section class="wrap section service-content">
-      <h2>С какой задачей к нам приходят</h2>
-      <ul class="service-list">
-        <li><h3><a class="" href="/artgesheft/uslugi/traffic/">Нужны новые клиенты</a></h3><p>Смотрим, где люди ищут ваш продукт, запускаем рекламу и считаем, сколько стоит привлечь покупателя.</p></li>
-        <li><h3><a class="" href="/artgesheft/uslugi/marketing/">Заявок много, продаж мало</a></h3><p>Проверяем, где клиент останавливается: на сайте, после разговора с менеджером или перед оплатой.</p></li>
-        <li><h3><a class="" href="/artgesheft/uslugi/automation/">Заказов больше, команда зашивается</a></h3><p>Связываем сайт, CRM и 1С, чтобы заказ попадал в нужную систему без повторного ввода.</p></li>
-        <li><h3><a class="" href="/artgesheft/uslugi/development/">Нужен свой сайт или сервис</a></h3><p>Разрабатываем под конкретную задачу: упростить запись, принять заказ или дать команде удобный инструмент работы.</p></li>
-      </ul>
-    </section>
     <section class="wrap section">
       <div class="pilot-card">
-        <div><p class="kicker">Кейс из собственного бизнеса</p><h2>Детское плавание «Буль-Буль»</h2><p>Как команда находила семьи, записывала детей на занятия и отслеживала покупки абонементов в CRM.</p></div>
+        <div><h2>Кейсы Никиты по Авито</h2><p>Показываем, что меняли в объявлениях, сколько контактов получили и во сколько они обошлись.</p></div>
         <div class="actions">
-          <a class="button button-white" href="/artgesheft/cases/bul-bul/">Читать кейс</a>
-          <a class="button callout-contact" href="https://t.me/nikita_tochkarosta">Кейсы Авито в Telegram</a>
+          <a class="button button-white" href="/artgesheft/uslugi/avito/#example">Смотреть кейсы Авито</a>
         </div>
       </div>
     </section>
     <section class="wrap section process-section" id="how-we-work" tabindex="-1">
-      <div class="section-heading"><h2>Как мы работаем</h2><p>Основатели агентства сами разбираются в задаче и участвуют во внедрении. Берём несколько проектов одновременно.</p></div>
+      <div class="section-heading"><h2>Что будет после обращения</h2><p>Основатели Артгешефта участвуют в разборе задачи и внедрении.</p></div>
       <ol class="steps">
-        <li><h3>Диагностика</h3><p>Смотрим, что происходит с заявками после первого контакта. Проверяем, где клиенту сложно купить, а сотруднику приходится делать работу вручную.</p></li>
-        <li><h3>План</h3><p>Выбираем первое изменение и заранее договариваемся, как оценим эффект: по оплатам, затратам на привлечение или времени команды.</p></li>
-        <li><h3>Запуск</h3><p>Внедряем решение вместе с командой и обучаем сотрудников. После запуска смотрим на продажи и прибыль и решаем, что развивать дальше.</p></li>
+        <li><h3>Разбираем задачу</h3><p>Вы рассказываете, что хотите изменить. Смотрим на одном примере, как сейчас устроена реклама, запись или обработка заявки.</p></li>
+        <li><h3>Согласуем первый этап</h3><p>Предлагаем, что сделать первым, какие данные нужны и как проверить итог. Вместе определяем объём работ и бюджет.</p></li>
+        <li><h3>Проверяем результат</h3><p>Запускаем согласованное решение. Вместе смотрим, что изменилось: какие заявки приходят, сколько клиентов записываются или где стало меньше ручной работы.</p></li>
       </ol>
     </section>
     <section class="wrap section service-content">
@@ -208,14 +252,14 @@
       <div class="guide-paper" aria-hidden="true"><div></div><div></div><div></div></div>
       <div><p class="kicker">Бесплатный гайд</p><h2>Где теряются заявки</h2><p>Пять проверок для сайта, рекламы и отдела продаж. Можно пройти самостоятельно, прежде чем менять бюджет.</p><a class="button button-quiet" href="/artgesheft/guide/">Читать гайд</a></div>
     </section>
-
+    
     <section class="wrap section">
       <div class="callout">
-        <div><h2>Начните с бесплатной диагностики</h2><p>Ответьте на несколько вопросов о бизнесе и соберите вводные для первой встречи.</p></div>
-        <a class="button button-white" href="/artgesheft/diagnostika/">Пройти квиз</a>
+        <div><h2>Не знаете, с чего начать?</h2><p>Расскажите, что хотите изменить. На первой встрече предложим, какую задачу взять первой и как проверить результат.</p></div>
+        <a class="button button-white" href="/artgesheft/diagnostika/?service=unknown">Пройти бесплатную диагностику</a>
       </div>
     </section>
-
+    
     </main>
   <footer class="site-footer">
     <div class="wrap footer-main">
@@ -224,7 +268,7 @@
         <span class="brand-wordmark" aria-hidden="true"></span>
     </a><p>Маркетинг, разработка и автоматизация</p></div>
       <nav class="footer-nav" aria-label="Навигация в подвале">
-        <a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Бесплатный гайд</a>
+        <a href="/artgesheft/uslugi/">Услуги</a><a href="/artgesheft/abonementy/">Приложение</a><a href="/artgesheft/guide/">Бесплатный гайд</a><a class="" href="/artgesheft/blog/">Блог</a>
         <a href="/artgesheft/diagnostika/">Диагностика</a><a class="" href="https://t.me/Guru_Avito">Telegram</a>
       </nav>
     </div>

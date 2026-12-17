@@ -29,6 +29,16 @@ document.addEventListener("keydown", (event) => {
 const reflectionMotion = matchMedia(
   "(min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)",
 );
+const teamGrid = document.querySelector(".team-grid");
+if (teamGrid && reflectionMotion.matches && "IntersectionObserver" in window) {
+  const teamObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    teamGrid.classList.add("is-in-view");
+    teamObserver.disconnect();
+  }, { threshold: .15 });
+  teamObserver.observe(teamGrid);
+}
+
 const introAnimations = new Set(["stage-camera", "polish-assembled-bevel", "wordmark-shine", "reveal-stage-card"]);
 
 for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-service-panel a, .service-card")) {
@@ -340,7 +350,7 @@ if (quiz) {
         destination.searchParams.set("text", brief);
         telegramBrief.href = destination;
         telegramBrief.hidden = false;
-        heading.textContent = "Заявка готова";
+        heading.textContent = "Сообщение для Telegram готово";
         result.querySelector(".result-description").textContent =
           "Откройте чат с готовым сообщением и нажмите «Отправить» в Telegram.";
       }
