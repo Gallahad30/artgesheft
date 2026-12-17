@@ -249,6 +249,7 @@ if (quiz) {
   const preview = document.querySelector("#brief-preview");
   const endpoint = quiz.dataset.endpoint;
   const goalOptions = [...quiz.querySelectorAll('input[name="goal"]')];
+  const goalSummary = document.querySelector("#quiz-goal-summary");
   const contextLabel = document.querySelector("#quiz-context");
   const contextQuestion = document.querySelector("#quiz-context-question");
   const contextInput = quiz.elements.namedItem("context");
@@ -281,9 +282,11 @@ if (quiz) {
       field.hidden = position !== step;
       field.disabled = position !== step;
     });
+    const goal = goalOptions.find((input) => input.checked);
+    goalSummary.hidden = step === 0 || !goal;
+    goalSummary.querySelector("strong").textContent = goal?.closest("label").textContent.trim() ?? "";
     if (step === 1) {
       recordLocalQuizEvent("step_two");
-      const goal = goalOptions.find((input) => input.checked);
       if (contextGoal) contextAnswers.set(contextGoal, contextInput.value);
       contextGoal = goal?.value;
       contextQuestion.textContent = goal?.dataset.question ?? "";
@@ -291,6 +294,7 @@ if (quiz) {
       contextLabel.hidden = !contextGoal;
     }
     back.hidden = step === 0;
+    back.textContent = step === 1 ? "Изменить направление" : "Назад";
     next.textContent = step === fields.length - 1 ? next.dataset.submit : "Далее";
     document.querySelector("#step-count").textContent = `Шаг ${step + 1} из ${fields.length}`;
     document.querySelector("#step-progress").value = step + 1;
@@ -427,7 +431,7 @@ if (quiz) {
   });
 
   quiz.hidden = false;
-  showStep(0, false);
   recordLocalQuizEvent("quiz_open");
+  showStep(selectedGoal ? 1 : 0, false);
 
 }

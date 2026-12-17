@@ -386,7 +386,7 @@ img { display: block; max-width: 100%; }
 .inner-hero.compact .button { margin: 24px 0 65px; }
 .catalog-cards { margin-top: 33px; }
 .detail-hero, .product-hero { display: grid; align-items: center; grid-template-columns: 1.22fr .78fr; gap: clamp(25px, 4vw, 60px); }
-.detail-hero .kicker, #example .kicker { margin-bottom: 10px; }
+#example .kicker { margin-bottom: 10px; }
 .service-byline { margin: 0 0 20px; max-width: 52ch; color: var(--muted); font-size: .95rem; }
 .service-byline a { text-underline-offset: 3px; }
 #example li:first-child p { margin-top: 0; }
@@ -587,10 +587,12 @@ img { display: block; max-width: 100%; }
 .blog-prose section { margin-block: clamp(28px, 4.5vw, 50px); }
 .blog-prose h2, .blog-cta h2, .blog-related h2 { font-size: clamp(1.5rem, 3.2vw, 2.4rem); text-wrap: initial; }
 .blog-prose section p { margin-top: 13px; }
+.blog-prose .blog-route-hint { margin-top: 20px; padding-left: 14px; border-left: 2px solid var(--line); }
 .blog-source { color: var(--muted); }
 .blog-cta, .blog-related { margin-block: clamp(32px, 5vw, 64px); }
 .blog-cta { align-items: flex-start; flex-direction: column; padding: clamp(20px, 4.5vw, 42px); }
 .blog-related h2 { margin-bottom: 14px; }
+.blog-related p { max-width: 69ch; margin-top: 10px; }
 .blog-article a:not(.button) { text-underline-offset: 3px; }
 .guide-hero h1 { margin-top: 9px; }
 .guide-list { counter-reset: guide; }
@@ -603,6 +605,16 @@ img { display: block; max-width: 100%; }
 .quiz-intro .lead { margin-top: 16px; }
 .quiz-intro .actions { margin-top: 16px; }
 #quiz > .form-help { margin-bottom: 14px; }
+.quiz-goal-summary {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+.quiz-goal-summary strong { color: var(--ink); }
 .quiz-note { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 27px; }
 .quiz-note h2 { font-size: 1.32rem; letter-spacing: -.035em; }
 .quiz-note ul { color: var(--muted); margin: 8px 0 0; padding-left: 22px; }
