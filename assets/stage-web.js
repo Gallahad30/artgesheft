@@ -37,6 +37,10 @@
   let lastTime = 0;
   let pulseStart;
   let driftTime = 0;
+  let orbit;
+  let dust = [];
+  let sparks = [];
+  let orbitAngle = -.4;
   let inView = false;
 
   function makeNetwork() {
@@ -69,6 +73,23 @@
           phase: .63 * u + .37 * (1 - v),
           size: .45 + random() * .65,
         });
+      }
+    }
+
+    // Keep the distant stars sparse and stationary relative to the moving mesh.
+    dust = Array.from({ length: Math.min(340, Math.round(width * height / 4200)) }, () => ({
+      x: random() * width,
+      y: random() * height,
+      radius: .45 + random() * .85,
+      brightness: .15 + random() * .5,
+    }));
+    sparks = [];
+    for (const [x, y, bearing] of [[.4, .7, 2.54], [.83, .58, -.24], [.43, .34, -2.42]]) {
+      for (let i = 0; i < 11; i++) {
+        const angle = bearing + (random() - .5) * 1.5;
+        const speed = .055 + random() * .255;
+        sparks.push({ x, y, dx: Math.cos(angle) * speed, dy: Math.sin(angle) * speed,
+          lifetime: .27 + random() * .42 });
       }
     }
 
@@ -115,8 +136,66 @@
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    const box = stage.querySelector(".metal-pointer-frame").getBoundingClientRect();
+    const bounds = stage.getBoundingClientRect();
+    orbit = {
+      x: box.left - bounds.left + box.width / 2,
+      y: box.top - bounds.top + box.width * .464,
+      scale: box.width,
+    };
     makeNetwork();
     queueDraw();
+  }
+
+  function drawOrbit(step, pulse) {
+    if (!glow || !orbit.scale) return;
+    orbitAngle += step * (.00034 + pulse * .0028);
+    context.save();
+    context.translate(orbit.x, orbit.y);
+    context.rotate(-24 * Math.PI / 180);
+    const major = orbit.scale * .595;
+    const minor = orbit.scale * .258;
+    // Two opposite lights travel along the same ellipse as the stationary orbital rim.
+    for (const angle of [orbitAngle, orbitAngle + Math.PI]) {
+      context.lineWidth = 1.45 + pulse;
+      context.strokeStyle = "#a8dcff";
+      for (let i = 0; i < 10; i++) {
+        const end = angle - i * .047;
+        context.globalAlpha = (.52 + pulse * .4) * (1 - i / 10) ** 2;
+        context.beginPath();
+        context.ellipse(0, 0, major, minor, 0, end - .05, end);
+        context.stroke();
+      }
+      const x = Math.cos(angle) * major;
+      const y = Math.sin(angle) * minor;
+      const r = orbit.scale * (.062 + pulse * .035);
+      context.globalAlpha = .9;
+      context.drawImage(glow, x - r, y - r, r * 2, r * 2);
+      context.drawImage(glow, x - r * 1.7, y - 2, r * 3.4, 4);
+    }
+    context.restore();
+  }
+
+  function drawSparks(progress) {
+    const box = orbit.scale;
+    context.save();
+    context.translate(orbit.x - box / 2, orbit.y - box * .464);
+    context.strokeStyle = "#d8efff";
+    for (const particle of sparks) {
+      const t = progress / particle.lifetime;
+      if (t >= 1) continue;
+      const distance = t * (2 - t);
+      const x = box * (particle.x + particle.dx * distance);
+      const y = box * (particle.y * .901 + particle.dy * distance + .035 * t * t);
+      context.globalAlpha = (1 - t) ** 1.5;
+      context.lineWidth = 1.6 - t;
+      const trail = box * .13 * (1 - t);
+      context.beginPath();
+      context.moveTo(x, y);
+      context.lineTo(x - particle.dx * trail, y - particle.dy * trail);
+      context.stroke();
+    }
+    context.restore();
   }
 
   function draw(time) {
@@ -183,6 +262,14 @@
 
     context.clearRect(0, 0, width, height);
     context.lineCap = "round";
+    context.fillStyle = "#b1d3ff";
+    for (const point of dust) {
+      context.globalAlpha = point.brightness;
+      context.fillRect(point.x, point.y, point.radius, point.radius);
+    }
+    context.globalAlpha = 1;
+    drawOrbit(step, pulseStrength);
+    if (sweeping) drawSparks(progress);
     // A single moving light cuts across every curve in the same coordinate space.
     let pulse;
     const pulsePath = sweeping ? new Path2D() : null;
@@ -267,7 +354,7 @@
   }, { passive: true });
   mark.addEventListener("animationstart", (event) => {
     if (!desktop.matches || event.animationName !== "contact-glow") return;
-    pulseStart = performance.now() + 65;
+    pulseStart = performance.now();
     queueDraw();
   });
   intro.addEventListener("pointerleave", release);
@@ -288,6 +375,8 @@
     syncPlayback();
   }).observe(stage);
   document.addEventListener("visibilitychange", syncPlayback);
-  new ResizeObserver(resize).observe(stage);
+  const observer = new ResizeObserver(resize);
+  observer.observe(stage);
+  observer.observe(stage.querySelector(".stage-lockup"));
   resize();
 })();

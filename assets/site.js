@@ -29,6 +29,24 @@ document.addEventListener("keydown", (event) => {
 const reflectionMotion = matchMedia(
   "(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
 );
+const taskGallery = document.querySelector(".task-exhibit");
+if (taskGallery) {
+  const previews = taskGallery.querySelectorAll(".sculpture");
+  let selected = previews[0];
+  selected.classList.add("is-current");
+  document.querySelectorAll(".home-task-grid a").forEach((link, index) => {
+    function showTask() {
+      if (selected === previews[index]) return;
+      selected.classList.remove("is-current");
+      selected = previews[index];
+      selected.classList.add("is-current");
+    }
+    // Tabbing can scroll another link under a stationary cursor.
+    link.addEventListener("pointermove", showTask, { passive: true });
+    link.addEventListener("focus", showTask);
+  });
+}
+
 const teamGrid = document.querySelector(".team-grid");
 if (teamGrid && reflectionMotion.matches && "IntersectionObserver" in window) {
   const teamObserver = new IntersectionObserver(([entry]) => {
@@ -40,8 +58,45 @@ if (teamGrid && reflectionMotion.matches && "IntersectionObserver" in window) {
 }
 
 const introAnimations = new Set(["stage-camera", "polish-assembled-bevel", "wordmark-shine", "reveal-stage-card"]);
+const logoStage = document.querySelector(".stage-intro");
 
-for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-service-panel a, .service-card")) {
+if (logoStage) {
+  const mark = logoStage.querySelector(".metal-mark");
+  const replay = logoStage.querySelector(".stage-replay");
+  const lockup = logoStage.querySelector(".stage-lockup");
+  const isRunning = (animation) => animation.pending || animation.playState === "running";
+  const finishNavigation = () => {
+    for (const animation of logoStage.getAnimations({ subtree: true })) {
+      if (["reveal-stage-card", "reveal-stage-offer"].includes(animation.animationName) && isRunning(animation)) {
+        animation.finish();
+      }
+    }
+  };
+  // Keyboard users can tab directly to the links, even during the opening sequence.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" && reflectionMotion.matches) finishNavigation();
+  });
+  mark.addEventListener("animationend", (event) => {
+    if (event.animationName !== "polish-assembled-bevel") return;
+    replay.hidden = false;
+    replay.removeAttribute("aria-disabled");
+  });
+  replay.addEventListener("click", () => {
+    if (!reflectionMotion.matches || replay.hasAttribute("aria-disabled")) return;
+    replay.setAttribute("aria-disabled", "true");
+    // Recreate the CSS timeline together, including the delayed seam and spark effects.
+    lockup.classList.add("rewinding");
+    void lockup.offsetWidth;
+    lockup.classList.remove("rewinding");
+  });
+  reflectionMotion.addEventListener("change", () => {
+    replay.hidden = true;
+    replay.removeAttribute("aria-disabled");
+  });
+}
+
+
+for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-service-panel a, .service-grid:not(.blog-grid) .service-card")) {
   const isMetalMark = surface.classList.contains("metal-pointer-frame");
   const stage = isMetalMark ? surface.closest(".stage-intro") : null;
   let pointer;
@@ -139,6 +194,12 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
   reflectionMotion.addEventListener("change", () => {
     blockingAnimations = undefined;
     clearReflection();
+  });
+  stage?.addEventListener("animationstart", (event) => {
+    if (event.animationName === "stage-camera") {
+      blockingAnimations = undefined;
+      clearReflection();
+    }
   });
   stage?.addEventListener("animationend", (event) => {
     if (pointer && introAnimations.has(event.animationName)) queueReflection();
