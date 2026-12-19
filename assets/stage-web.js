@@ -2,6 +2,23 @@
   const canvas = document.querySelector(".stage-web");
   if (!canvas) return;
   let context;
+  let glow;
+  // Paint the specular points once and reuse them at each bright junction.
+  function makeGlow() {
+    const stamp = document.createElement("canvas");
+    stamp.width = stamp.height = 48;
+    const paint = stamp.getContext("2d");
+    if (!paint) return null;
+    const falloff = paint.createRadialGradient(24, 24, 0, 24, 24, 24);
+    falloff.addColorStop(0, "#edfbff");
+    falloff.addColorStop(.09, "#94daffdb");
+    falloff.addColorStop(.27, "#468cff78");
+    falloff.addColorStop(1, "#2147fa00");
+    paint.fillStyle = falloff;
+    paint.fillRect(0, 0, 48, 48);
+    return stamp;
+  }
+
 
   const stage = canvas.closest(".logo-stage");
   const intro = stage.closest(".stage-intro");
@@ -92,6 +109,7 @@
 
     context ??= canvas.getContext("2d");
     if (!context) return;
+    glow ??= makeGlow();
 
     const pixelRatio = Math.min(window.devicePixelRatio, 1.25);
     canvas.width = Math.round(width * pixelRatio);
@@ -193,7 +211,7 @@
       const controlY = midY + dx * (bend + rippleBend);
       context.quadraticCurveTo(controlX, controlY, to.x, to.y);
       context.lineWidth = lineWidth;
-      context.strokeStyle = `rgba(214, 221, 231, ${brightness})`;
+      context.strokeStyle = `rgba(119, 168, 255, ${brightness})`;
       context.stroke();
       if (pulsePath) {
         pulsePath.moveTo(from.x, from.y);
@@ -214,6 +232,12 @@
       const knot = knots[index];
       const glint = pulseStrength * Math.max(0, 1 - Math.abs(knot.phase - progress) / .105);
       const brightness = Math.min(.95, (.15 + knot.light * .45) * knot.tint + glint * .67);
+      if (glow && (knot.size > .84 || knot.light > .15 || glint > .1)) {
+        const radius = 8 * knot.size + knot.light * 10 + glint * 12;
+        context.globalAlpha = Math.min(1, .43 * knot.tint + glint + knot.light);
+        context.drawImage(glow, knot.x - radius, knot.y - radius, radius * 2, radius * 2);
+        context.globalAlpha = 1;
+      }
       context.fillStyle = `rgba(226, 232, 241, ${brightness})`;
       context.beginPath();
       context.arc(knot.x, knot.y, knot.size + knot.light * .8 + glint, 0, Math.PI * 2);

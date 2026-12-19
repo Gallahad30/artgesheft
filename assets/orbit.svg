@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="0" x2="1" y1="0" y2=".2">
+      <stop stop-color="#7acaff"/><stop offset=".18" stop-color="#2e65ff" stop-opacity=".12"/>
+      <stop offset=".48" stop-color="#87eaff"/><stop offset=".8" stop-color="#455aff" stop-opacity=".15"/><stop offset="1" stop-color="#c69cff"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="white"/><stop offset=".075" stop-color="#cef6ff"/>
+      <stop offset=".18" stop-color="#67c5ff" stop-opacity=".75"/><stop offset="1" stop-color="#2455ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark">
+      <circle r="38" fill="url(#light)"/>
+      <ellipse rx="65" ry="3" fill="url(#light)"/>
+      <ellipse rx="2" ry="18" fill="url(#light)"/>
+    </g>
+  </defs>
+  <g transform="rotate(-24 400 270)" stroke="url(#rim)">
+    <ellipse cx="400" cy="270" rx="373" ry="165" opacity=".34"/>
+    <ellipse cx="400" cy="270" rx="355" ry="154" opacity=".9" stroke-width="1.3"/>
+    <ellipse cx="400" cy="270" rx="348" ry="149" opacity=".35"/>
+    <ellipse cx="400" cy="270" rx="355" ry="154" stroke-width="9" opacity=".08"/>
+  </g>
+  <use href="#spark" transform="translate(76 414)"/>
+  <use href="#spark" transform="translate(724 126) scale(.78)"/>
+</svg>

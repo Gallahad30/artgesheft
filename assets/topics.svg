@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="budget" viewBox="0 0 64 64">
+    <path d="M10 53V41m13 12V34m13 19V29m13 24V20M8 28l15-11 9 3 17-13m-11 0h11v10"/>
+  </symbol>
+  <symbol id="chat" viewBox="0 0 64 64">
+    <path d="M16 10h32q10 0 10 10v18q0 10-10 10H30L15 58V48Q6 47 6 38V20q0-10 10-10Z"/>
+    <path d="M19 24h26M19 34h15"/>
+  </symbol>
+  <symbol id="sales" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="14" rx="26" ry="8"/>
+    <path d="M6 14l18 28v14l16-6v-8l18-28M14 27q18 11 36 0M22 39q10 5 20 0"/>
+  </symbol>
+  <symbol id="target" viewBox="0 0 64 64">
+    <path d="M34 7a25 25 0 1 0 23 23M30 18a14 14 0 1 0 16 16M32 32 56 8M44 20V10l9-8v9h9l-8 9Z"/>
+  </symbol>
+  <symbol id="video" viewBox="0 0 64 64">
+    <rect x="12" y="4" width="40" height="56" rx="9"/>
+    <path d="m26 22 16 10-16 10ZM27 53h10"/>
+  </symbol>
+</svg>
