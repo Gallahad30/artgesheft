@@ -27,7 +27,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const reflectionMotion = matchMedia(
-  "(min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)",
+  "(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
 );
 const teamGrid = document.querySelector(".team-grid");
 if (teamGrid && reflectionMotion.matches && "IntersectionObserver" in window) {
