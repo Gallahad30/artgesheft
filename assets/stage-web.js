@@ -24,7 +24,7 @@
   const intro = stage.closest(".stage-intro");
   const desktop = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   const mark = stage.querySelector(".metal-mark");
-  const pulseDuration = 760;
+  const pulseDuration = 910;
   let width = 0;
   let height = 0;
   let knots = [];
@@ -85,7 +85,7 @@
     }));
     sparks = [];
     for (const [x, y, bearing] of [[.4, .7, 2.54], [.83, .58, -.24], [.43, .34, -2.42]]) {
-      for (let i = 0; i < 11; i++) {
+      for (let i = 0; i < 7; i++) {
         const angle = bearing + (random() - .5) * 1.5;
         const speed = .055 + random() * .255;
         sparks.push({ x, y, dx: Math.cos(angle) * speed, dy: Math.sin(angle) * speed,
@@ -149,7 +149,7 @@
 
   function drawOrbit(step, pulse) {
     if (!glow || !orbit.scale) return;
-    orbitAngle += step * (.00034 + pulse * .0028);
+    orbitAngle += step * (.00026 + pulse * .00053);
     context.save();
     context.translate(orbit.x, orbit.y);
     context.rotate(-24 * Math.PI / 180);
@@ -169,7 +169,7 @@
       const x = Math.cos(angle) * major;
       const y = Math.sin(angle) * minor;
       const r = orbit.scale * (.062 + pulse * .035);
-      context.globalAlpha = .9;
+      context.globalAlpha = .61 + .13 * pulse;
       context.drawImage(glow, x - r, y - r, r * 2, r * 2);
       context.drawImage(glow, x - r * 1.7, y - 2, r * 3.4, 4);
     }
@@ -187,7 +187,7 @@
       const distance = t * (2 - t);
       const x = box * (particle.x + particle.dx * distance);
       const y = box * (particle.y * .901 + particle.dy * distance + .035 * t * t);
-      context.globalAlpha = (1 - t) ** 1.5;
+      context.globalAlpha = .68 * (1 - t) ** 1.5;
       context.lineWidth = 1.6 - t;
       const trail = box * .13 * (1 - t);
       context.beginPath();
@@ -281,7 +281,7 @@
       const end = progress - .37 + .045;
       pulse = context.createLinearGradient(gx * start / norm, gy * start / norm,
         gx * end / norm, gy * end / norm);
-      for (const [stop, strength] of [[0, 0], [.38, .12], [.69, .86], [.78, .61], [1, 0]]) {
+      for (const [stop, strength] of [[0, 0], [.38, .09], [.69, .48], [.78, .34], [1, 0]]) {
         pulse.addColorStop(stop, `rgba(223, 234, 246, ${strength * pulseStrength})`);
       }
     }
@@ -318,10 +318,10 @@
     for (let index = 0; index < knots.length; index += 2) {
       const knot = knots[index];
       const glint = pulseStrength * Math.max(0, 1 - Math.abs(knot.phase - progress) / .105);
-      const brightness = Math.min(.95, (.15 + knot.light * .45) * knot.tint + glint * .67);
+      const brightness = Math.min(.95, (.15 + knot.light * .45) * knot.tint + glint * .49);
       if (glow && (knot.size > .84 || knot.light > .15 || glint > .1)) {
         const radius = 8 * knot.size + knot.light * 10 + glint * 12;
-        context.globalAlpha = Math.min(1, .43 * knot.tint + glint + knot.light);
+        context.globalAlpha = Math.min(1, .43 * knot.tint + .56 * glint + knot.light);
         context.drawImage(glow, knot.x - radius, knot.y - radius, radius * 2, radius * 2);
         context.globalAlpha = 1;
       }

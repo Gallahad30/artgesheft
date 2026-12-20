@@ -47,21 +47,73 @@ if (taskGallery) {
   });
 }
 
-const teamGrid = document.querySelector(".team-grid");
-if (teamGrid && reflectionMotion.matches && "IntersectionObserver" in window) {
-  const teamObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    teamGrid.classList.add("is-in-view");
-    teamObserver.disconnect();
-  }, { threshold: .15 });
-  teamObserver.observe(teamGrid);
+// Each group enters once. Content is visible by default, including direct
+// links to a section, browsers without observers, and restored scroll positions.
+function revealHomeSections() {
+  if (!document.body.classList.contains("home-page") || !reflectionMotion.matches ||
+      !("IntersectionObserver" in window) || !Element.prototype.animate) return;
+
+  const groups = document.querySelectorAll(
+    "main > section :is(.team-grid, .service-grid, .steps) > *, " +
+    "#choose-task > *, #home-blog .section-heading, #team-heading, " +
+    "#overview > *, #services .section-heading, .case-spotlight, " +
+    "#how-we-work .section-heading, .product-showcase > *, .guide-promo, .home-page .callout"
+  );
+
+  const observer = new IntersectionObserver((entries) => {
+    let delay = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const element = entry.target;
+      observer.unobserve(element);
+      if (element.matches(":focus-within") || element.closest("section:target")) continue;
+      element.animate([
+        { opacity: .08, translate: "0 18px" },
+        { opacity: 1, translate: "0 0" },
+      ], {
+        id: "section-arrival",
+        duration: 640, delay, easing: "cubic-bezier(.21,.74,.28,1)", fill: "backwards",
+      });
+      delay = Math.min(delay + 58, 174);
+    }
+  }, { rootMargin: "0px 0px 8px" });
+
+  for (const element of groups) {
+    if (element.getBoundingClientRect().top >= innerHeight) observer.observe(element);
+  }
+  document.addEventListener("focusin", (event) => {
+    for (const animation of document.getAnimations()) {
+      if (animation.id === "section-arrival" && animation.effect.target.contains(event.target)) {
+        animation.finish();
+      }
+    }
+  });
+  reflectionMotion.addEventListener("change", () => {
+    observer.disconnect();
+    for (const animation of document.getAnimations()) {
+      if (animation.id === "section-arrival") animation.cancel();
+    }
+  }, { once: true });
 }
+
+revealHomeSections();
 
 const introAnimations = new Set(["stage-camera", "polish-assembled-bevel", "wordmark-shine", "reveal-stage-card"]);
 const logoStage = document.querySelector(".stage-intro");
 
 if (logoStage) {
   const mark = logoStage.querySelector(".metal-mark");
+  const renderer = document.querySelector("#metal-renderer");
+  function loadMetal() {
+    if (!renderer || !reflectionMotion.matches || !window.WebGL2RenderingContext) return;
+    reflectionMotion.removeEventListener("change", loadMetal);
+    const script = document.createElement("script");
+    script.src = renderer.href;
+    document.head.append(script);
+  }
+  reflectionMotion.addEventListener("change", loadMetal);
+  loadMetal();
+
   const replay = logoStage.querySelector(".stage-replay");
   const lockup = logoStage.querySelector(".stage-lockup");
   const isRunning = (animation) => animation.pending || animation.playState === "running";
@@ -76,11 +128,17 @@ if (logoStage) {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Tab" && reflectionMotion.matches) finishNavigation();
   });
-  mark.addEventListener("animationend", (event) => {
-    if (event.animationName !== "polish-assembled-bevel") return;
+  function allowReplay() {
     replay.hidden = false;
     replay.removeAttribute("aria-disabled");
+  }
+  mark.addEventListener("animationend", (event) => {
+    if (event.animationName === "polish-assembled-bevel") allowReplay();
   });
+  // The CSS intro can finish before a deferred script arrives.
+  if (reflectionMotion.matches && mark.getAnimations?.({ subtree: true }).some(animation =>
+    animation.animationName === "polish-assembled-bevel" && animation.playState === "finished"
+  )) allowReplay();
   replay.addEventListener("click", () => {
     if (!reflectionMotion.matches || replay.hasAttribute("aria-disabled")) return;
     replay.setAttribute("aria-disabled", "true");
@@ -99,6 +157,7 @@ if (logoStage) {
 for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-service-panel a, .service-grid:not(.blog-grid) .service-card")) {
   const isMetalMark = surface.classList.contains("metal-pointer-frame");
   const stage = isMetalMark ? surface.closest(".stage-intro") : null;
+  const mark = isMetalMark ? surface.querySelector(".metal-mark") : null;
   let pointer;
   let target;
   let position;
@@ -147,9 +206,14 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
     position.x += dx * ease;
     position.y += dy * ease;
 
-    surface.style.setProperty("--live-reflection-x", `${position.x.toFixed(2)}px`);
-    surface.style.setProperty("--live-reflection-y", `${position.y.toFixed(2)}px`);
-
+    if (mark?.classList.contains("has-depth")) {
+      surface.dispatchEvent(new CustomEvent("metal-light", {
+        detail: [position.x / target.width, position.y / target.height],
+      }));
+    } else {
+      surface.style.setProperty("--live-reflection-x", `${position.x.toFixed(2)}px`);
+      surface.style.setProperty("--live-reflection-y", `${position.y.toFixed(2)}px`);
+    }
     if (!isMetalMark) {
       const horizontal = Math.max(-1, Math.min(1, (2 * position.x) / target.width - 1));
       const vertical = Math.max(-1, Math.min(1, (2 * position.y) / target.height - 1));
@@ -179,8 +243,12 @@ for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-se
     cancelAnimationFrame(pendingFrame);
     pendingFrame = lastFrameTime = 0;
     surface.classList.remove("has-live-reflection");
-    if (isMetalMark) lightBlade(undefined);
-    else surface.style.removeProperty("--service-card-tilt");
+    if (isMetalMark) {
+      lightBlade(undefined);
+      surface.dispatchEvent(new CustomEvent("metal-light"));
+    } else {
+      surface.style.removeProperty("--service-card-tilt");
+    }
   }
 
   surface.addEventListener("pointermove", (event) => {
