@@ -11,14 +11,13 @@
     if (!paint) return null;
     const falloff = paint.createRadialGradient(24, 24, 0, 24, 24, 24);
     falloff.addColorStop(0, "#edfbff");
-    falloff.addColorStop(.09, "#94daffdb");
-    falloff.addColorStop(.27, "#468cff78");
-    falloff.addColorStop(1, "#2147fa00");
+    falloff.addColorStop(.09, "#bad8f7cc");
+    falloff.addColorStop(.27, "#95b9df52");
+    falloff.addColorStop(1, "#88aadb00");
     paint.fillStyle = falloff;
     paint.fillRect(0, 0, 48, 48);
     return stamp;
   }
-
 
   const stage = canvas.closest(".logo-stage");
   const intro = stage.closest(".stage-intro");
@@ -37,10 +36,9 @@
   let lastTime = 0;
   let pulseStart;
   let driftTime = 0;
-  let orbit;
+  let origin;
   let dust = [];
   let sparks = [];
-  let orbitAngle = -.4;
   let inView = false;
 
   function makeNetwork() {
@@ -59,7 +57,7 @@
       for (let column = 0; column < columns; column += 1) {
         const u = ((column + random()) / columns) * 1.08 - .04;
         const v = ((row + random()) / rows) * 1.12 - .06;
-        const distanceFromMark = Math.min(1, Math.hypot((u - .52) * 3.2, (v - .44) * 2.7));
+        const distanceFromMark = Math.min(1, Math.hypot((u - origin.x / width) * 3.2, (v - origin.y / height) * 2.7));
         if (random() < .11 + (1 - distanceFromMark) * .45) continue;
         const x = u * width;
         const y = v * height;
@@ -77,7 +75,7 @@
     }
 
     // Keep the distant stars sparse and stationary relative to the moving mesh.
-    dust = Array.from({ length: Math.min(340, Math.round(width * height / 4200)) }, () => ({
+    dust = Array.from({ length: Math.min(135, Math.round(width * height / 6600)) }, () => ({
       x: random() * width,
       y: random() * height,
       radius: .45 + random() * .85,
@@ -111,7 +109,7 @@
         threads.push({
           lineWidth: .62 + depth * .54,
           from, to, bend: (random() - .5) * .18,
-          alpha: (.085 + random() * .115) * (from.tint + to.tint) * .5 * (.74 + depth * .55),
+          alpha: (.062 + random() * .092) * (from.tint + to.tint) * .5 * (.74 + depth * .55),
         });
       }
     }
@@ -138,7 +136,7 @@
     context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     const box = stage.querySelector(".metal-pointer-frame").getBoundingClientRect();
     const bounds = stage.getBoundingClientRect();
-    orbit = {
+    origin = {
       x: box.left - bounds.left + box.width / 2,
       y: box.top - bounds.top + box.width * .464,
       scale: box.width,
@@ -147,39 +145,10 @@
     queueDraw();
   }
 
-  function drawOrbit(step, pulse) {
-    if (!glow || !orbit.scale) return;
-    orbitAngle += step * (.00026 + pulse * .00053);
-    context.save();
-    context.translate(orbit.x, orbit.y);
-    context.rotate(-24 * Math.PI / 180);
-    const major = orbit.scale * .595;
-    const minor = orbit.scale * .258;
-    // Two opposite lights travel along the same ellipse as the stationary orbital rim.
-    for (const angle of [orbitAngle, orbitAngle + Math.PI]) {
-      context.lineWidth = 1.45 + pulse;
-      context.strokeStyle = "#a8dcff";
-      for (let i = 0; i < 10; i++) {
-        const end = angle - i * .047;
-        context.globalAlpha = (.52 + pulse * .4) * (1 - i / 10) ** 2;
-        context.beginPath();
-        context.ellipse(0, 0, major, minor, 0, end - .05, end);
-        context.stroke();
-      }
-      const x = Math.cos(angle) * major;
-      const y = Math.sin(angle) * minor;
-      const r = orbit.scale * (.062 + pulse * .035);
-      context.globalAlpha = .61 + .13 * pulse;
-      context.drawImage(glow, x - r, y - r, r * 2, r * 2);
-      context.drawImage(glow, x - r * 1.7, y - 2, r * 3.4, 4);
-    }
-    context.restore();
-  }
-
   function drawSparks(progress) {
-    const box = orbit.scale;
+    const box = origin.scale;
     context.save();
-    context.translate(orbit.x - box / 2, orbit.y - box * .464);
+    context.translate(origin.x - box / 2, origin.y - box * .464);
     context.strokeStyle = "#d8efff";
     for (const particle of sparks) {
       const t = progress / particle.lifetime;
@@ -262,13 +231,12 @@
 
     context.clearRect(0, 0, width, height);
     context.lineCap = "round";
-    context.fillStyle = "#b1d3ff";
+    context.fillStyle = "#d2deed";
     for (const point of dust) {
       context.globalAlpha = point.brightness;
       context.fillRect(point.x, point.y, point.radius, point.radius);
     }
     context.globalAlpha = 1;
-    drawOrbit(step, pulseStrength);
     if (sweeping) drawSparks(progress);
     // A single moving light cuts across every curve in the same coordinate space.
     let pulse;
@@ -298,7 +266,7 @@
       const controlY = midY + dx * (bend + rippleBend);
       context.quadraticCurveTo(controlX, controlY, to.x, to.y);
       context.lineWidth = lineWidth;
-      context.strokeStyle = `rgba(119, 168, 255, ${brightness})`;
+      context.strokeStyle = `rgba(159, 181, 207, ${brightness})`;
       context.stroke();
       if (pulsePath) {
         pulsePath.moveTo(from.x, from.y);

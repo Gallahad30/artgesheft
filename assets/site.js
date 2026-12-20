@@ -22,6 +22,9 @@ function setMenu(open, returnFocus = false) {
 }
 
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") === "false"));
+nav.addEventListener("click", (event) => {
+  if (event.target.closest("a") && nav.classList.contains("open")) setMenu(false);
+});
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") setMenu(false, true);
 });
@@ -56,7 +59,7 @@ function revealHomeSections() {
   const groups = document.querySelectorAll(
     "main > section :is(.team-grid, .service-grid, .steps) > *, " +
     "#choose-task > *, #home-blog .section-heading, #team-heading, " +
-    "#overview > *, #services .section-heading, .case-spotlight, " +
+    "#overview > *, .case-spotlight, " +
     "#how-we-work .section-heading, .product-showcase > *, .guide-promo, .home-page .callout"
   );
 
@@ -154,7 +157,7 @@ if (logoStage) {
 }
 
 
-for (const surface of document.querySelectorAll(".metal-pointer-frame, .stage-service-panel a, .service-grid:not(.blog-grid) .service-card")) {
+for (const surface of document.querySelectorAll(".metal-pointer-frame, .service-grid:not(.blog-grid) .service-card")) {
   const isMetalMark = surface.classList.contains("metal-pointer-frame");
   const stage = isMetalMark ? surface.closest(".stage-intro") : null;
   const mark = isMetalMark ? surface.querySelector(".metal-mark") : null;

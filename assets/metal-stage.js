@@ -62,9 +62,9 @@
         const x = ax + u * (bx - ax) + dx * taper - 278;
         const y = ay + u * (by - ay) + dy * taper - 113;
         const edge = Math.min(2.25 * along, 2.25 * (1 - along), across, 1 - across);
-        const rim = Math.max(0, 1 - edge / .034);
-        const z = 21 * sin(PI * t + phase) + 7.8 * sin(2 * PI * t + phase) +
-          (u - .5) * (100 * tilt + 50 * (t - .5)) + 9.4 * sin(PI * u) - 3.4 * rim ** 2;
+        const rim = Math.max(0, 1 - edge / .0365);
+        const z = 18 * sin(PI * t + phase * .87) +
+          (u - .5) * (84 * tilt + 31 * (t - .5)) + 5.8 * sin(PI * u) - 3.7 * rim ** 1.38;
         // Position, normal, amount of bevel, wall flag, distance down the wall.
         vertices.push(x, y, z, 0, 0, 0, rim, 0, 0);
         if (i && j) {
@@ -177,56 +177,62 @@
       vec3 view = normalize(vec3(-screen / 1750., 1.));
       vec3 r = reflect(-view, n);
       float rim = smoothstep(.01, .85, edge.x);
-      vec3 silver = vec3(.77, .86, 1.);
-      float key = r.y + .34 * r.x + .36 * (uv.y - .5);
-      float fill = r.x - .33 * r.y + .28 * (uv.x - .5);
+      vec3 silver = vec3(.921, .956, 1.);
+      vec2 brush = vec2(local.x + .035 * local.y, local.y - .035 * local.x);
+      float fine = texture(grain, brush * vec2(.00049, .0051)).r - .5;
+      float satin = texture(grain, brush * vec2(.00016, .00165)).r - .5;
+      float marks = .162 * fine + .052 * satin;
+      vec2 delta = uv - light.xy;
+      float proximity = light.z * strip(length(delta), .34);
 
-      // Satin graphite under a large softbox, flanked by two cool strip lights.
-      vec3 metal = vec3(.024,.033,.061) + silver * (.061 + .048 * r.x);
-      metal += vec3(.27,.31,.39) * strip(key + .32, .28);
-      metal += vec3(.95,1.06,1.2) * strip(key + .36, .10) * strip(fill + .11, .48);
-      metal += vec3(.32,.7,1.15) * strip(fill + .61, .116) * strip(key + .08, .51);
-      metal += vec3(.81,.78,1.23) * strip(fill - .59, .108) * strip(key - .10, .41);
-      metal += vec3(.19,.25,.36) * strip(key - .52, .19);
-      metal += vec3(.72,.79,.96) * strip(key - .57, .059) * strip(fill + .14, .42);
-      metal += flight * vec3(.36,.47,.64) * strip(r.z + .40, .22);
-      float fresnel = pow(max(0., 1. - n.z), 3.);
-      float lip = strip(edge.x - .77, .24) + .47 * strip(edge.x - .135, .105);
-      metal *= 1. - .49 * rim;
-      metal += silver * (fresnel * .53 + lip * (.36 + .90 * strip(r.y + .42 * r.x, .57)));
+      // A broad overhead diffuser and a narrow return in the darker side of the studio.
+      vec2 field = r.xy + (uv - .5) * .58 - proximity * delta * .48;
+      float key = field.y + .39 * field.x;
+      float fill = field.x - .44 * field.y;
+      float box = smoothstep(-.8, -.29, key) * (1. - smoothstep(-.225, .085, key));
+      float panel = strip(key + .186, .12) * strip(fill + .18, .54);
+      vec3 metal = vec3(.058, .064, .076) + silver * (.042 + .05 * (fill + .38));
+      metal += vec3(.69, .71, .74) * box + vec3(.59) * panel;
+      metal += vec3(.28, .35, .43) * strip(fill - .73, .21);
+      metal += .33 * silver * strip(fill - .82, .083) * strip(key - .31, .42);
+      metal += vec3(.256, .307, .372) * strip(key - .505, .185) * strip(fill, .91);
+      metal += flight * silver * (.46 * strip(r.z + .28, .24) + .056);
 
-      vec2 brush = vec2(local.x - .17 * local.y, local.y + .17 * local.x);
-      float scratch = texture(grain, brush * vec2(.00036, .005)).r - .5;
+      // Widen and attenuate the edge specular as it turns nearly edge-on.
+      float width = max(.17, .58 * fwidth(edge.x));
+      float lip = .17 / width * strip(edge.x - .8, width);
+      float reflected = strip(key - .49, .31) + .49 * strip(fill + .74, .31);
+      metal = mix(metal, silver * (.053 + .56 * reflected), smoothstep(.02,.52,edge.x));
+      metal += silver * lip * (.45 + .82 * strip(key + .36, .44) + .63 * reflected);
       if (edge.y > .5) {
         float cut = edge.z;
         float grooves = texture(grain, vec2((local.x + local.y) * .0006, cut * .005)).r;
         float spread = clamp(fwidth(cut), 1., 6.);
         float lips = (strip(cut - 1.2, spread) + .62 * strip(cut - 15.7, spread)) / spread;
-        metal = metal * (.28 + .36 * grooves) + silver * (.068 + .73 * lips);
+        metal = metal * (.25 + .35 * grooves) + silver * (.045 + .87 * lips);
       }
-      metal *= 1. + scratch * .16;
-      metal *= 1. - .13 * flight;
+      metal *= (1. + marks) * (1. - .11 * flight);
 
       // One continuous sweep through the assembled mark. At the right edge it
       // narrows to the bevel and runs down to the tip, then releases.
       vec2 pixel = uv * vec2(516.,465.);
-      float join = min(length(pixel - vec2(236.,177.)), min(length(pixel - vec2(216.,310.)), length(pixel - vec2(428.,273.))));
+      float join = min(length(pixel - vec2(236.,177.)),
+        min(length(pixel - vec2(216.,310.)), length(pixel - vec2(428.,273.))));
       float seated = 1. - smoothstep(.0,.24,flight);
-      metal *= 1. - .52 * seated * strip(join,27.);
+      metal *= 1. - .55 * seated * strip(join,31.);
       float catchLight = strip(polish - .078, .065) * smoothstep(-.07, .008, polish);
       float pass = smoothstep(0., .9, polish);
       float band = uv.x - .29 * (1. - uv.y) - mix(-.43, 1.09, pass);
       float fade = smoothstep(0., .17, polish) * (1. - smoothstep(.69,.92,polish));
-      float highlight = (strip(band, .115) * .18 + strip(band, .024) * .14) * fade;
+      float sweep = band + .034 * key;
+      float highlight = (strip(sweep, .118) * .13 + strip(sweep, .031) * .12) * fade;
       highlight += (.16 + rim * .74) * strip(join, 39.) * catchLight;
       highlight += rim * .59 * strip(band, .098) * fade;
       float tip = strip(uv.x - 1., .011) * smoothstep(.55, .69, uv.y);
       highlight += tip * .63 * strip(uv.y - mix(.56,1.1,smoothstep(.67,1.,polish)), .162)
         * smoothstep(.61,.78,polish) * (1. - smoothstep(.88,1.,polish));
-      vec2 delta = uv - light.xy;
-      float pointer = strip(delta.y + .37 * delta.x + .06 * key, .087) * strip(length(delta), .30);
-      highlight += light.z * (pointer * .29 + rim * .51 * strip(length(delta), .17));
-      metal += highlight * vec3(.86,.94,1.);
+      highlight += proximity * (.23 * strip(delta.y + .4 * delta.x + .1 * key, .116) + rim * .45);
+      metal += highlight * silver;
       // Shoulder roll-off leaves room for silver highlights without a white flash.
       color = vec4(metal / (1. + .49 * metal), 1.);
     }
@@ -369,7 +375,7 @@
     if (clock === sweep) return;
     // If the script arrived late, keep this run entirely in CSS and use 3D on replay.
     if (!ready) {
-      if (sweep.currentTime > 160 || !initialise()) return;
+      if (sweep.currentTime > 125 || !initialise()) return;
       ready = true;
     }
     clock = sweep;
